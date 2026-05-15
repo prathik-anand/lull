@@ -1,0 +1,35 @@
+services:
+  backend:
+    build: ./backend
+    image: lull-backend:dev
+    environment:
+      - LULL_ENV=local
+      - LULL_REAL_MCP=${LULL_REAL_MCP:-0}
+      - LULL_MEMORY=${LULL_MEMORY:-json}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3-pro-preview}
+      - GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL:-gemini-1.5-pro}
+      - DT_TENANT_ID=${DT_TENANT_ID:-}
+      - DT_API_TOKEN=${DT_API_TOKEN:-}
+      - GITLAB_PROJECT_ID=${GITLAB_PROJECT_ID:-}
+      - GITLAB_TOKEN=${GITLAB_TOKEN:-}
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    image: lull-frontend:dev
+    environment:
+      - NEXT_PUBLIC_BACKEND_URL=http://backend:8080
+      - NEXT_PUBLIC_BUILD_ID=${BUILD_ID:-dev}
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy

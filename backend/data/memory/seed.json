@@ -1,0 +1,14 @@
+[
+  {
+    "id": "P-25-2901",
+    "fingerprint": "fp:agent.over_generation.token_explosion",
+    "root_cause": "system-prompt shortening caused model over-generation; reverted via PR #812.",
+    "age": "22d ago"
+  },
+  {
+    "id": "P-25-2517",
+    "fingerprint": "fp:agent.tool_call_loop",
+    "root_cause": "Missing terminal-state guard in tool-call retry; capped at 3 attempts.",
+    "age": "58d ago"
+  }
+]

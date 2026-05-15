@@ -1,0 +1,113 @@
+stages:
+  - lint
+  - test
+  - scan
+  - build
+  - deploy
+
+variables:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "20"
+
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+  - template: Security/Dependency-Scanning.gitlab-ci.yml
+
+# ─── floor check: license & required artifacts must exist ────────────────────
+floor-check:
+  stage: lint
+  image: alpine:3.20
+  script:
+    - test -f LICENSE || (echo "LICENSE file missing at repo root"; exit 1)
+    - test -f README.md
+    - test -f docs/ARCHITECTURE.md
+    - test -f docs/SETUP.md
+
+# ─── backend ─────────────────────────────────────────────────────────────────
+backend-lint:
+  stage: lint
+  image: python:${PYTHON_VERSION}-slim
+  before_script:
+    - cd backend
+    - pip install ruff
+  script:
+    - ruff check src
+
+backend-test:
+  stage: test
+  image: python:${PYTHON_VERSION}-slim
+  before_script:
+    - cd backend
+    - pip install -e ".[test]"
+  script:
+    - pytest -q
+
+# ─── frontend ────────────────────────────────────────────────────────────────
+frontend-lint:
+  stage: lint
+  image: node:${NODE_VERSION}-alpine
+  before_script:
+    - cd frontend
+    - npm ci
+  script:
+    - npm run lint
+
+frontend-typecheck:
+  stage: test
+  image: node:${NODE_VERSION}-alpine
+  before_script:
+    - cd frontend
+    - npm ci
+  script:
+    - npm run typecheck
+
+# ─── build container images ──────────────────────────────────────────────────
+build-backend-image:
+  stage: build
+  image: docker:24
+  services: [docker:24-dind]
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA backend/
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+build-frontend-image:
+  stage: build
+  image: docker:24
+  services: [docker:24-dind]
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHA frontend/
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+# ─── deploy to Cloud Run (Workload Identity Federation; no service-account keys) ──
+deploy-cloud-run:
+  stage: deploy
+  image: google/cloud-sdk:slim
+  id_tokens:
+    GCP_ID_TOKEN:
+      aud: "https://iam.googleapis.com/projects/${GCP_PROJECT_NUMBER}/locations/global/workloadIdentityPools/${GCP_WIF_POOL}/providers/${GCP_WIF_PROVIDER}"
+  script:
+    - echo "${GCP_ID_TOKEN}" > /tmp/gcp-id-token
+    - gcloud iam workload-identity-pools create-cred-config
+        "projects/${GCP_PROJECT_NUMBER}/locations/global/workloadIdentityPools/${GCP_WIF_POOL}/providers/${GCP_WIF_PROVIDER}"
+        --service-account="${GCP_SA_EMAIL}"
+        --credential-source-file=/tmp/gcp-id-token
+        --output-file=/tmp/wif-cred.json
+    - export GOOGLE_APPLICATION_CREDENTIALS=/tmp/wif-cred.json
+    - gcloud run deploy lull-backend
+        --image $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA
+        --region us-central1
+        --platform managed
+        --min-instances 1
+    - gcloud run deploy lull-frontend
+        --image $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHA
+        --region us-central1
+        --platform managed
+        --min-instances 1
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  environment:
+    name: production
+    url: https://lull.run.app

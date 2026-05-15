@@ -1,0 +1,18 @@
+[
+  {
+    "pr_id": 847,
+    "author": "sarah@",
+    "title": "Trim system prompt to fit new model context budget",
+    "age": "23m ago",
+    "service": "agent-checkout-sdr",
+    "diff_summary": "system_prompt.md: -312 tokens; tool_descriptions.md: -84 tokens"
+  },
+  {
+    "pr_id": 846,
+    "author": "ravi@",
+    "title": "Bump genai SDK to 0.5.3",
+    "age": "2h ago",
+    "service": "agent-checkout-sdr",
+    "diff_summary": "pyproject.toml: google-genai 0.5.2 → 0.5.3"
+  }
+]

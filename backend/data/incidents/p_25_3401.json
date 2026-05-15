@@ -1,0 +1,17 @@
+{
+  "problem_id": "P-25-3401",
+  "entity": "agent-checkout-sdr",
+  "severity": "P1",
+  "signal_summary": "checkout_completion p95 2.41s (5m window) — 47/120 inference calls exceeded SLO of 1.20s.",
+  "metric_label": "p95 2.41s",
+  "window_label": "last 5 min",
+  "fingerprint": "fp:agent.over_generation.token_explosion",
+  "full_text": "Dynatrace problem P-25-3401, severity P1, affecting agent-checkout-sdr in region us-c1. p95 of checkout_completion latency rose from 0.84s (baseline 24h) to 2.41s starting at 03:42 UTC. 47 of 120 inference calls in the last 5 minutes exceeded the SLO ceiling of 1.20s. Output-token distribution shifted from median 220 → 612. No upstream dependency degradation. No network anomaly. One deploy in window: PR #847 by sarah@ at 03:24 UTC. Affected: 1,200 in-flight checkout sessions.",
+  "traces": [
+    { "id": "T-0a31bb", "label": "checkout_completion · 2.61s · over_token_limit", "duration_ms": 2611 },
+    { "id": "T-0a31bd", "label": "checkout_completion · 2.48s · over_token_limit", "duration_ms": 2483 },
+    { "id": "T-0a31c0", "label": "checkout_completion · 2.39s · over_token_limit", "duration_ms": 2391 },
+    { "id": "T-0a31c4", "label": "checkout_completion · 2.27s · over_token_limit", "duration_ms": 2274 },
+    { "id": "T-0a31c8", "label": "checkout_completion · 2.18s · over_token_limit", "duration_ms": 2181 }
+  ]
+}

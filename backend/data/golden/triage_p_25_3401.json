@@ -1,0 +1,46 @@
+{
+  "incident_id": "P-25-3401",
+  "signal": {
+    "text": "agent-checkout-sdr p95 latency 2.41s for 5m (SLO 1.20s). 47/120 inference calls over budget; output tokens shifted from 220 to 612 median.",
+    "metric": "p95 2.41s",
+    "window": "last 5 min",
+    "citations": [
+      { "kind": "trace", "id": "T-0a31bb", "label": "checkout_completion · 2.61s · over_token_limit" },
+      { "kind": "trace", "id": "T-0a31bd", "label": "checkout_completion · 2.48s · over_token_limit" }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #847 (sarah@)",
+      "detail": "Trim system prompt to fit new model context budget. system_prompt.md: -312 tokens.",
+      "age": "23m ago",
+      "citation": { "kind": "deploy", "id": "847", "label": "Trim system prompt to fit new model context budget" }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2901",
+      "detail": "Same fingerprint 22d ago: system-prompt shortening caused over-generation; reverted via PR #812.",
+      "age": "22d ago",
+      "citation": { "kind": "memory", "id": "P-25-2901", "label": "system-prompt shortening; reverted via PR #812" }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #847 shortened the system prompt by 312 tokens. The model now over-generates completions to fill context, doubling latency. Same fingerprint as P-25-2901 (resolved by revert).",
+    "confidence": 0.82,
+    "citations": [
+      { "kind": "deploy", "id": "847", "label": "Trim system prompt to fit new model context budget" },
+      { "kind": "memory", "id": "P-25-2901", "label": "Prior incident: same fingerprint" },
+      { "kind": "trace", "id": "T-0a31bb", "label": "over_token_limit on T-0a31bb" }
+    ]
+  },
+  "action": {
+    "action_id": "act-bf2c3d4e",
+    "label": "Approve rollback of PR #847",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-847",
+    "diff_summary": "+3 / -15",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}
