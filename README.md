@@ -45,7 +45,7 @@ A scripted replay of P-25-3401 — a p95 latency spike on `agent-checkout-sdr`, 
 - Executes the approved rollback as visible tool calls
 - Closes the Dynatrace problem and reports the realized MTTR
 
-The full replay runs in 88 seconds. The whole point: **the human pressed exactly one button.**
+The scripted incident replay closes in well under two minutes. The whole point: **the human pressed exactly one button.**
 
 ## Architecture
 
