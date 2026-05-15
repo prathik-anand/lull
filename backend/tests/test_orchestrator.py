@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 
 import pytest
 
@@ -30,7 +31,9 @@ async def test_runs_end_to_end_with_seed_replay() -> None:
     await asyncio.wait_for(asyncio.gather(consume()), timeout=20.0)
     await orch.close()
     task.cancel()
-    with pytest.raises(asyncio.CancelledError):
+    # run() may have already completed normally (action phase reached) — either way,
+    # ensure the task is finished and don't leak it.
+    with contextlib.suppress(asyncio.CancelledError):
         await task
 
     assert "signal" in seen_sections

@@ -36,6 +36,7 @@ class Deploy:
     title: str
     age: str
     diff_summary: str
+    service: str = ""
 
 
 @dataclass

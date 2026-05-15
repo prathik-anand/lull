@@ -46,16 +46,26 @@ async def stream(incident_id: str, request: Request) -> EventSourceResponse:
     """SSE stream of phase + triage events for `incident_id`."""
 
     async def event_gen():
-        if incident_id not in _orchestrators:
-            async with _locks[incident_id]:
-                if incident_id not in _orchestrators:
-                    orch = TriageOrchestrator(incident_id=incident_id)
-                    _orchestrators[incident_id] = orch
-                    asyncio.create_task(orch.run())
-        orch = _orchestrators[incident_id]
-        async for event in orch.subscribe():
-            if await request.is_disconnected():
+        # Re-attach loop: if /replay swaps the orchestrator out from under us
+        # (the frontend opens the stream, then POSTs replay), the old
+        # subscribe() generator ends when that orchestrator closes — we then
+        # bind to whatever orchestrator is now current and keep streaming.
+        while not await request.is_disconnected():
+            if incident_id not in _orchestrators:
+                async with _locks[incident_id]:
+                    if incident_id not in _orchestrators:
+                        fresh = TriageOrchestrator(incident_id=incident_id)
+                        _orchestrators[incident_id] = fresh
+                        asyncio.create_task(fresh.run())
+            orch = _orchestrators[incident_id]
+            async for event in orch.subscribe():
+                if await request.is_disconnected():
+                    return
+                yield {"event": event.kind, "data": event.json_payload()}
+            # subscribe() ended. If this orchestrator is still the current one,
+            # it finished naturally — stop. Otherwise a replay swapped it; loop
+            # and re-attach to the new orchestrator.
+            if _orchestrators.get(incident_id) is orch:
                 break
-            yield {"event": event.kind, "data": event.json_payload()}
 
     return EventSourceResponse(event_gen())

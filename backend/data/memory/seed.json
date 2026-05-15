@@ -3,36 +3,42 @@
     "id": "P-25-2901",
     "fingerprint": "fp:agent.over_generation.token_explosion",
     "root_cause": "system-prompt shortening caused model over-generation; reverted via PR #812.",
-    "age": "22d ago"
+    "age": "22d ago",
+    "similarity": 0.91
   },
   {
     "id": "P-25-2517",
     "fingerprint": "fp:agent.tool_call_loop",
     "root_cause": "Missing terminal-state guard in tool-call retry; capped at 3 attempts.",
-    "age": "58d ago"
+    "age": "58d ago",
+    "similarity": 0.88
   },
   {
     "id": "P-25-2740",
     "fingerprint": "fp:agent.embedding_cache_miss",
     "root_cause": "Cache key change invalidated the embedding cache; reverted the key derivation.",
-    "age": "33d ago"
+    "age": "33d ago",
+    "similarity": 0.93
   },
   {
     "id": "P-25-2655",
     "fingerprint": "fp:agent.guardrail_bypass",
     "root_cause": "Sanitizer refactor dropped the injection blocklist; restored the regex set.",
-    "age": "41d ago"
+    "age": "41d ago",
+    "similarity": 0.9
   },
   {
     "id": "P-25-2588",
     "fingerprint": "fp:agent.token_budget_exhaustion",
     "root_cause": "Unbounded context window inflated token cost; restored the 3-turn window.",
-    "age": "47d ago"
+    "age": "47d ago",
+    "similarity": 0.87
   },
   {
     "id": "P-25-2810",
     "fingerprint": "fp:agent.tool_permission_denial",
     "root_cause": "Identity rotation dropped a tool scope; re-applied the prior binding policy.",
-    "age": "27d ago"
+    "age": "27d ago",
+    "similarity": 0.92
   }
 ]

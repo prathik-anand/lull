@@ -9,7 +9,14 @@ import type {
   StatusEvent,
 } from './types';
 
-const BACKEND = ''; // relative — Next.js rewrites /api/* to backend
+// Talk to the backend DIRECTLY. The Next.js rewrite proxy buffers SSE chunks,
+// which stalls EventSource — events arrive only on connection close. The backend
+// sets permissive CORS, so the browser can hit it cross-origin in dev/demo.
+// Falls back to same-origin (rewrite) only if the env var is unset.
+const BACKEND =
+  process.env.NEXT_PUBLIC_BACKEND_URL && process.env.NEXT_PUBLIC_BACKEND_URL.length > 0
+    ? process.env.NEXT_PUBLIC_BACKEND_URL
+    : '';
 
 export type IncidentHandlers = {
   onPhase?: (phase: Phase) => void;
