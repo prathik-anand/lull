@@ -24,11 +24,12 @@ When a Dynatrace problem fires on an agent-backed service, Lull:
 
 1. **Pulls the live trace pattern** (Dynatrace MCP) — what does the failing agent's last 5 minutes of inference look like?
 2. **Pulls the recent code surface** (GitLab MCP) — what changed in the last hour for this service?
-3. **Recalls similar prior incidents** (memory) — has this fingerprint been seen before?
+3. **Recalls similar prior incidents** (MongoDB hybrid vector + lexical search) — has this fingerprint been seen before, and how similar?
 4. **Reasons over all three** (Gemini 3) — produces a structured root-cause hypothesis with cited evidence and a confidence number.
-5. **Drafts a single concrete remediation** — usually a rollback MR with SAST + Secret-Detection pre-cleared.
-6. **Waits for the human's approve click.** Lull never auto-executes.
-7. On approve, executes the remediation as a sequence of MCP tool calls — each step is observable, each step can be paused.
+5. **Scores its own hypothesis** (Arize Phoenix) — faithfulness + groundedness, visible before you act.
+6. **Drafts a single concrete remediation** — usually a rollback MR with SAST + Secret-Detection pre-cleared.
+7. **Waits for the human's approve click.** Lull never auto-executes.
+8. On approve, executes the remediation as a sequence of MCP tool calls — each step is observable, each step can be paused.
 
 Every action Lull takes — every tool call, every LLM call, every decision — emits an OpenTelemetry span. Lull is the only on-call assistant whose own behavior is observable in the same dashboard your team already uses for everything else.
 
@@ -78,7 +79,8 @@ Each tool layer has a swappable implementation. The build ships with seed-replay
 - **Google Cloud Agent Builder** as the orchestration spine — Gemini function-calling drives the four-tool agent loop.
 - **Dynatrace MCP Server** for problem context, traces, and resolution actions.
 - **GitLab** as the action surface — drafting revert MRs, running pipelines, gating on SAST + Secret-Detection.
-- **MongoDB** for persistent incident memory (planned for v1.1 — currently uses a swappable `MemoryService` interface backed by local JSON; flip `LULL_MEMORY=mongodb` to switch).
+- **MongoDB Atlas** for persistent incident memory — `MemoryService` ships with a real `$vectorSearch` + `$search` hybrid-recall implementation (`LULL_MEMORY=mongodb`), falling back to local JSON when no cluster is configured.
+- **Arize Phoenix** for hypothesis evaluation — every triage hypothesis is scored for faithfulness + groundedness, surfaced live in the demo's Eval pane and exported via OpenInference when `PHOENIX_COLLECTOR_ENDPOINT` is set.
 - **OpenTelemetry** + OpenInference for first-class agent-action observability.
 - **Cloud Run** for the hosted demo URL.
 - **GitLab CI** with Dependency-Scanning, SAST, Secret-Detection, and Workload-Identity-Federated deploys to Cloud Run.

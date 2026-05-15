@@ -12,6 +12,7 @@ const config: Config = {
         text: '#E4E7EB',
         'text-muted': '#8B96A8',
         accent: '#7DD3FC',
+        'accent-muted': '#5B7795',
         'action-prim': '#22D3EE',
         'sev-p1': '#F87171',
         ok: '#34D399',

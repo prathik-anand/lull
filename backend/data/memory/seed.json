@@ -10,5 +10,29 @@
     "fingerprint": "fp:agent.tool_call_loop",
     "root_cause": "Missing terminal-state guard in tool-call retry; capped at 3 attempts.",
     "age": "58d ago"
+  },
+  {
+    "id": "P-25-2740",
+    "fingerprint": "fp:agent.embedding_cache_miss",
+    "root_cause": "Cache key change invalidated the embedding cache; reverted the key derivation.",
+    "age": "33d ago"
+  },
+  {
+    "id": "P-25-2655",
+    "fingerprint": "fp:agent.guardrail_bypass",
+    "root_cause": "Sanitizer refactor dropped the injection blocklist; restored the regex set.",
+    "age": "41d ago"
+  },
+  {
+    "id": "P-25-2588",
+    "fingerprint": "fp:agent.token_budget_exhaustion",
+    "root_cause": "Unbounded context window inflated token cost; restored the 3-turn window.",
+    "age": "47d ago"
+  },
+  {
+    "id": "P-25-2810",
+    "fingerprint": "fp:agent.tool_permission_denial",
+    "root_cause": "Identity rotation dropped a tool scope; re-applied the prior binding policy.",
+    "age": "27d ago"
   }
 ]

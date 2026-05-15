@@ -23,6 +23,7 @@ from src.agent.models import (
     ActionProposal,
     Citation,
     ContextItem,
+    EvalEvent,
     Event,
     Hypothesis,
     PhaseEvent,
@@ -33,6 +34,7 @@ from src.agent.models import (
 )
 from src.agent.prompts import SYSTEM_PROMPT, render_user_prompt
 from src.obs.otel import current_buffer, span
+from src.obs.phoenix import score_hypothesis
 from src.tools.dynatrace_seed import SeedReplayDynatraceClient
 from src.tools.gitlab_seed import SeedReplayGitLabClient
 from src.tools.memory_seed import JSONMemoryService
@@ -160,10 +162,11 @@ class TriageOrchestrator:
             )
         if prior:
             p = prior[0]
+            sim = f" · similarity {p.similarity:.2f}" if p.similarity is not None else ""
             context.append(
                 ContextItem(
                     kind="memory",
-                    title=f"Prior {p.id}",
+                    title=f"Prior {p.id}{sim}",
                     detail=p.root_cause,
                     age=p.age,
                     citation=Citation(kind="memory", id=p.id, label=p.root_cause),
@@ -181,6 +184,23 @@ class TriageOrchestrator:
         ):
             self._brief = await self._reason(problem, signal, context)
         await self._emit(SectionEvent(section="hypothesis", payload=self._brief.hypothesis.model_dump()))
+
+        # Step 4b: score the hypothesis (Arize Phoenix surface). The eval span is
+        # itself observable — the agent's evaluation of its own reasoning is a span.
+        hyp = self._brief.hypothesis
+        with span(
+            self._buf,
+            "phoenix.eval_hypothesis",
+            attrs={"citations": len(hyp.citations), "confidence": hyp.confidence},
+        ):
+            es = score_hypothesis(len(hyp.citations), hyp.confidence)
+        await self._emit(
+            EvalEvent(
+                faithfulness=es.faithfulness,
+                groundedness=es.groundedness,
+                rubric=es.rubric,
+            )
+        )
 
         # Step 5: draft revert MR (action proposal)
         with span(self._buf, "gitlab.draft_revert_mr", attrs={"pr_id": 847}):
@@ -201,7 +221,10 @@ class TriageOrchestrator:
             return self._load_golden_brief()
 
     def _load_golden_brief(self) -> TriageBrief:
-        golden = DATA_DIR / "golden" / "triage_p_25_3401.json"
+        slug = self.incident_id.lower().replace("-", "_")
+        golden = DATA_DIR / "golden" / f"triage_{slug}.json"
+        if not golden.exists():
+            golden = DATA_DIR / "golden" / "triage_p_25_3401.json"
         return TriageBrief.model_validate_json(golden.read_text())
 
     async def _reason_gemini(self, problem, signal, context) -> TriageBrief:

@@ -1,0 +1,38 @@
+{
+  "incident_id": "P-25-3299",
+  "signal": {
+    "text": "agent-fraud-triage tool_permission_denied 142 in 5m vs 0 baseline. freeze_account calls returning 403 after a workload-identity rotation.",
+    "metric": "perm_denied 142",
+    "window": "last 5 min",
+    "citations": [
+      { "kind": "trace", "id": "T-5d22e0", "label": "freeze_account 403" },
+      { "kind": "trace", "id": "T-5d22e4", "label": "freeze_account 403" }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #890 (dana@)",
+      "detail": "Rotated the workload identity binding; the freeze_account scope was omitted from the new policy.",
+      "age": "10m ago",
+      "citation": { "kind": "deploy", "id": "890", "label": "WIF rotation dropped freeze_account scope" }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #890's workload-identity rotation omitted the freeze_account scope, so every fraud-freeze call 403s. This is a same-deploy revert, not a code fix — restore the prior binding policy.",
+    "confidence": 0.9,
+    "citations": [
+      { "kind": "deploy", "id": "890", "label": "WIF rotation" },
+      { "kind": "trace", "id": "T-5d22e0", "label": "freeze_account 403" }
+    ]
+  },
+  "action": {
+    "action_id": "act-890revert",
+    "label": "Approve revert of PR #890",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-890",
+    "diff_summary": "+4 / -4",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

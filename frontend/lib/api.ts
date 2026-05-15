@@ -1,4 +1,13 @@
-import type { Action, ContextItem, Hypothesis, Phase, Signal, Span, StatusEvent } from './types';
+import type {
+  Action,
+  ContextItem,
+  EvalScore,
+  Hypothesis,
+  Phase,
+  Signal,
+  Span,
+  StatusEvent,
+} from './types';
 
 const BACKEND = ''; // relative — Next.js rewrites /api/* to backend
 
@@ -9,6 +18,7 @@ export type IncidentHandlers = {
   onHypothesis?: (h: Hypothesis) => void;
   onAction?: (a: Action) => void;
   onStatus?: (s: StatusEvent) => void;
+  onEval?: (e: EvalScore) => void;
 };
 
 export type TraceHandlers = {
@@ -31,6 +41,14 @@ export function openIncidentStream(incidentId: string, h: IncidentHandlers): () 
   es.addEventListener('status', (e) => {
     const data = JSON.parse((e as MessageEvent).data);
     h.onStatus?.(data);
+  });
+  es.addEventListener('eval', (e) => {
+    const data = JSON.parse((e as MessageEvent).data);
+    h.onEval?.({
+      faithfulness: data.faithfulness,
+      groundedness: data.groundedness,
+      rubric: data.rubric,
+    });
   });
   return () => es.close();
 }

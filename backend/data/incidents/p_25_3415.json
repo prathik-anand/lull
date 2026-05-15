@@ -1,0 +1,14 @@
+{
+  "problem_id": "P-25-3415",
+  "entity": "agent-rag-answers",
+  "severity": "P1",
+  "signal_summary": "retrieval_latency p95 = 3.8s (baseline 0.4s). Embedding cache hit-rate fell from 0.94 to 0.02 after a config push.",
+  "metric_label": "retrieval p95 3.8s",
+  "window_label": "last 8 min",
+  "fingerprint": "fp:agent.embedding_cache_miss",
+  "full_text": "Dynatrace P-25-3415, P1, agent-rag-answers. retrieval_latency p95 3.8s vs 0.4s baseline. Embedding cache hit-rate 0.94 -> 0.02. One config push in window: PR #888 by mei@ changing the cache key to include a request-scoped nonce.",
+  "traces": [
+    { "id": "T-2e90f1", "label": "rag_answer · cache_miss · 3.9s", "duration_ms": 3902 },
+    { "id": "T-2e90f5", "label": "rag_answer · cache_miss · 3.7s", "duration_ms": 3744 }
+  ]
+}

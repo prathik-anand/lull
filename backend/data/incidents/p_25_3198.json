@@ -1,0 +1,14 @@
+{
+  "problem_id": "P-25-3198",
+  "entity": "agent-doc-intake",
+  "severity": "P1",
+  "signal_summary": "guardrail_block_rate = 0.0 (baseline 0.07). Prompt-injection strings now flow through to the tool layer unblocked.",
+  "metric_label": "guardrail rate 0.0",
+  "window_label": "last 4 min",
+  "fingerprint": "fp:agent.guardrail_bypass",
+  "full_text": "Dynatrace P-25-3198, P1, agent-doc-intake. guardrail_block_rate dropped to 0.0 from 0.07 baseline. Injection-pattern strings reaching the tool layer. One deploy in window: PR #861 by sam@ refactoring the input sanitizer and dropping the injection regex set.",
+  "traces": [
+    { "id": "T-3a01bb", "label": "doc_intake · injection_passed · tool_exec", "duration_ms": 980 },
+    { "id": "T-3a01bd", "label": "doc_intake · injection_passed · tool_exec", "duration_ms": 1014 }
+  ]
+}

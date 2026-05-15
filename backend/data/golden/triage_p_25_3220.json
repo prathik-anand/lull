@@ -1,0 +1,38 @@
+{
+  "incident_id": "P-25-3220",
+  "signal": {
+    "text": "agent-billing-assist token_cost_per_req $0.41 vs $0.06 baseline. Median input tokens jumped 1.1k to 14.6k after a deploy.",
+    "metric": "cost/req $0.41",
+    "window": "last 7 min",
+    "citations": [
+      { "kind": "trace", "id": "T-4b77c2", "label": "15.1k input tokens" },
+      { "kind": "trace", "id": "T-4b77c6", "label": "14.2k input tokens" }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #874 (lee@)",
+      "detail": "Injected full account history into every system turn instead of the prior 3-turn window.",
+      "age": "15m ago",
+      "citation": { "kind": "deploy", "id": "874", "label": "Full account history every turn" }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #874 swapped the 3-turn context window for full account history every turn, multiplying input tokens ~13x and cost ~7x. Revert restores the bounded window with no UX loss.",
+    "confidence": 0.88,
+    "citations": [
+      { "kind": "deploy", "id": "874", "label": "Full account history every turn" },
+      { "kind": "trace", "id": "T-4b77c2", "label": "15.1k input tokens on one req" }
+    ]
+  },
+  "action": {
+    "action_id": "act-874revert",
+    "label": "Approve revert of PR #874",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-874",
+    "diff_summary": "+2 / -9",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

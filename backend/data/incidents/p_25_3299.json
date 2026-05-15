@@ -1,0 +1,14 @@
+{
+  "problem_id": "P-25-3299",
+  "entity": "agent-fraud-triage",
+  "severity": "P1",
+  "signal_summary": "tool_permission_denied = 142 in 5m (baseline 0). Agent calls freeze_account but the service account lost the scope after a rotation.",
+  "metric_label": "perm_denied 142",
+  "window_label": "last 5 min",
+  "fingerprint": "fp:agent.tool_permission_denial",
+  "full_text": "Dynatrace P-25-3299, P1, agent-fraud-triage. tool_permission_denied 142 in 5m vs 0 baseline. freeze_account calls failing 403. One deploy in window: PR #890 by dana@ rotating the workload identity binding and omitting the freeze_account scope.",
+  "traces": [
+    { "id": "T-5d22e0", "label": "fraud_triage · freeze_account · 403", "duration_ms": 410 },
+    { "id": "T-5d22e4", "label": "fraud_triage · freeze_account · 403", "duration_ms": 388 }
+  ]
+}

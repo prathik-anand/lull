@@ -47,3 +47,9 @@ export type Span = {
 };
 
 export type StatusEvent = { label: string; detail?: string };
+
+export type EvalScore = {
+  faithfulness: number;
+  groundedness: number;
+  rubric: string;
+};

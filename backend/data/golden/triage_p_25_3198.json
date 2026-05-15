@@ -1,0 +1,38 @@
+{
+  "incident_id": "P-25-3198",
+  "signal": {
+    "text": "agent-doc-intake guardrail_block_rate fell to 0.0 from 0.07. Injection-pattern strings now reach the tool layer unblocked.",
+    "metric": "guardrail 0.0",
+    "window": "last 4 min",
+    "citations": [
+      { "kind": "trace", "id": "T-3a01bb", "label": "injection passed to tool_exec" },
+      { "kind": "trace", "id": "T-3a01bd", "label": "injection passed to tool_exec" }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #861 (sam@)",
+      "detail": "Refactored the input sanitizer; the injection-pattern regex set was dropped in the refactor.",
+      "age": "8m ago",
+      "citation": { "kind": "deploy", "id": "861", "label": "Sanitizer refactor dropped regex set" }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #861's sanitizer refactor silently dropped the injection regex set, so guardrail_block_rate fell to zero. This is a security regression — revert restores the blocklist immediately.",
+    "confidence": 0.91,
+    "citations": [
+      { "kind": "deploy", "id": "861", "label": "Sanitizer refactor" },
+      { "kind": "trace", "id": "T-3a01bb", "label": "injection reached tool layer" }
+    ]
+  },
+  "action": {
+    "action_id": "act-861revert",
+    "label": "Approve revert of PR #861",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-861",
+    "diff_summary": "+18 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

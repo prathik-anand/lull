@@ -1,0 +1,46 @@
+{
+  "incident_id": "P-25-3382",
+  "signal": {
+    "text": "agent-support-router tool_call_depth p99 = 11 (ceiling 4). 612 redundant lookup_ticket calls in 6m; no terminal-state guard reached.",
+    "metric": "depth p99 11",
+    "window": "last 6 min",
+    "citations": [
+      { "kind": "trace", "id": "T-1c44a0", "label": "support_route loop · 9 tool calls" },
+      { "kind": "trace", "id": "T-1c44a4", "label": "support_route loop · 11 tool calls" }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #903 (ravi@)",
+      "detail": "Removed the max-retry clamp on tool calls to 'let the agent decide when to stop'.",
+      "age": "19m ago",
+      "citation": { "kind": "deploy", "id": "903", "label": "Removed max-retry clamp" }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2517",
+      "detail": "Missing terminal-state guard in tool-call retry; capped at 3 attempts.",
+      "age": "58d ago",
+      "citation": { "kind": "memory", "id": "P-25-2517", "label": "tool-call loop; capped at 3" }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #903 removed the tool-call retry clamp. With no terminal-state guard, the router loops lookup_ticket. Same class as P-25-2517 (fixed by re-adding the cap).",
+    "confidence": 0.86,
+    "citations": [
+      { "kind": "deploy", "id": "903", "label": "Removed max-retry clamp" },
+      { "kind": "memory", "id": "P-25-2517", "label": "Prior tool-call loop" },
+      { "kind": "trace", "id": "T-1c44a4", "label": "11 tool calls on one route" }
+    ]
+  },
+  "action": {
+    "action_id": "act-903revert",
+    "label": "Approve revert of PR #903",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-903",
+    "diff_summary": "+11 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

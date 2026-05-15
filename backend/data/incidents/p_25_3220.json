@@ -1,0 +1,14 @@
+{
+  "problem_id": "P-25-3220",
+  "entity": "agent-billing-assist",
+  "severity": "P1",
+  "signal_summary": "token_cost_per_req = $0.41 (baseline $0.06). Context window now padded with the full account history on every turn.",
+  "metric_label": "cost/req $0.41",
+  "window_label": "last 7 min",
+  "fingerprint": "fp:agent.token_budget_exhaustion",
+  "full_text": "Dynatrace P-25-3220, P1, agent-billing-assist. token_cost_per_req rose to $0.41 from $0.06 baseline. Input tokens 1.1k -> 14.6k median. One deploy in window: PR #874 by lee@ injecting full account history into every system turn instead of a 3-turn window.",
+  "traces": [
+    { "id": "T-4b77c2", "label": "billing_assist · 15.1k input tokens", "duration_ms": 2210 },
+    { "id": "T-4b77c6", "label": "billing_assist · 14.2k input tokens", "duration_ms": 2080 }
+  ]
+}

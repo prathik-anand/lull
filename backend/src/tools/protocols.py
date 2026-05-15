@@ -51,6 +51,7 @@ class PastIncident:
     id: str
     root_cause: str
     age: str
+    similarity: float | None = None
 
 
 @dataclass

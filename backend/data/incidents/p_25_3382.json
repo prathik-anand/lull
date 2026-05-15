@@ -1,0 +1,14 @@
+{
+  "problem_id": "P-25-3382",
+  "entity": "agent-support-router",
+  "severity": "P1",
+  "signal_summary": "tool_call_depth p99 = 11 (ceiling 4). Agent retrying the same tool in a loop; 612 redundant calls in 6m.",
+  "metric_label": "tool_call_depth p99 11",
+  "window_label": "last 6 min",
+  "fingerprint": "fp:agent.tool_call_loop",
+  "full_text": "Dynatrace P-25-3382, P1, agent-support-router. tool_call_depth p99 rose to 11 (ceiling 4). 612 redundant calls to lookup_ticket in 6m. No terminal-state guard hit. One deploy in window: PR #903 by ravi@ at 04:11 UTC removing the max-retry clamp.",
+  "traces": [
+    { "id": "T-1c44a0", "label": "support_route · loop · 9 tool calls", "duration_ms": 4120 },
+    { "id": "T-1c44a4", "label": "support_route · loop · 11 tool calls", "duration_ms": 5010 }
+  ]
+}

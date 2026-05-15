@@ -7,6 +7,8 @@ import { Header } from '@/components/Header';
 import { IncidentRail } from '@/components/IncidentRail';
 import { TriageBrief } from '@/components/TriageBrief';
 import { ActionPanel } from '@/components/ActionPanel';
+import { EvalPane } from '@/components/EvalPane';
+import { DeployTimeline } from '@/components/DeployTimeline';
 import { TracePane } from '@/components/TracePane';
 import { ClosingCard } from '@/components/ClosingCard';
 
@@ -20,6 +22,7 @@ export default function DemoPage() {
     setContext,
     setHypothesis,
     setAction,
+    setEval,
     upsertSpan,
     appendStatus,
     reset,
@@ -33,6 +36,7 @@ export default function DemoPage() {
       onHypothesis: setHypothesis,
       onAction: setAction,
       onStatus: appendStatus,
+      onEval: setEval,
     });
     const closeT = openTraceStream({ onSpan: upsertSpan });
     replayIncident(INCIDENT_ID);
@@ -40,7 +44,7 @@ export default function DemoPage() {
       closeI();
       closeT();
     };
-  }, [setPhase, setSignal, setContext, setHypothesis, setAction, upsertSpan, appendStatus]);
+  }, [setPhase, setSignal, setContext, setHypothesis, setAction, setEval, upsertSpan, appendStatus]);
 
   async function onReplay() {
     reset();
@@ -55,7 +59,11 @@ export default function DemoPage() {
       <div className="mt-4 flex gap-6">
         <IncidentRail />
         <TriageBrief />
-        <ActionPanel />
+        <div className="w-[320px] shrink-0">
+          <ActionPanel />
+          <DeployTimeline />
+          <EvalPane />
+        </div>
       </div>
       <div className="mt-6">
         <TracePane />

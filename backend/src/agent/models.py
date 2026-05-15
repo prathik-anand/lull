@@ -95,4 +95,16 @@ class StatusEvent(BaseModel):
         return self.model_dump_json()
 
 
-Event = PhaseEvent | SectionEvent | StatusEvent
+class EvalEvent(BaseModel):
+    """Hypothesis-quality scoring, rendered by the EvalPane (Arize Phoenix surface)."""
+
+    kind: Literal["eval"] = "eval"
+    faithfulness: float
+    groundedness: float
+    rubric: str
+
+    def json_payload(self) -> str:
+        return self.model_dump_json()
+
+
+Event = PhaseEvent | SectionEvent | StatusEvent | EvalEvent
