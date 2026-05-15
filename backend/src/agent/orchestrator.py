@@ -33,7 +33,6 @@ from src.agent.models import (
 )
 from src.agent.prompts import SYSTEM_PROMPT, render_user_prompt
 from src.obs.otel import current_buffer, span
-from src.tools.action_executor import ActionExecutor
 from src.tools.dynatrace_seed import SeedReplayDynatraceClient
 from src.tools.gitlab_seed import SeedReplayGitLabClient
 from src.tools.memory_seed import JSONMemoryService
@@ -76,7 +75,6 @@ class TriageOrchestrator:
         self.dt = _build_dt_client()
         self.gl = _build_gl_client()
         self.mem = _build_memory()
-        self.executor = ActionExecutor(self.dt, self.gl)
 
         self._queue: asyncio.Queue[Event] = asyncio.Queue()
         self._approved_actions: set[str] = set()

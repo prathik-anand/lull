@@ -26,8 +26,7 @@ async def test_runs_end_to_end_with_seed_replay() -> None:
             if "action" in seen_phases or "action" in seen_sections:
                 break
 
-    # The demo deliberately sleeps 8s on `hook` — skip that wait by patching.
-    orch._emit  # noqa: B018  (referenced to keep mypy happy)
+    # _run sleeps 8s on `hook`, so total runtime ~ 8s + tool delays. 20s buffer.
     await asyncio.wait_for(asyncio.gather(consume()), timeout=20.0)
     await orch.close()
     task.cancel()

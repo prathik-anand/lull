@@ -14,7 +14,6 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from src.api import action, health, incident, trace_stream
-from src.obs.otel import TraceRingBuffer
 
 logger = logging.getLogger("lull")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -28,8 +27,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-app.state.trace_buffer = TraceRingBuffer(capacity=512)
 
 app.include_router(health.router)
 app.include_router(incident.router, prefix="/api/incident", tags=["incident"])

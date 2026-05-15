@@ -1,6 +1,5 @@
 'use client';
 import { useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
 import { useDemo } from '@/lib/store';
 import { openIncidentStream, openTraceStream, replayIncident } from '@/lib/api';
 import { HookOverlay } from '@/components/HookOverlay';
@@ -14,8 +13,6 @@ import { ClosingCard } from '@/components/ClosingCard';
 const INCIDENT_ID = 'P-25-3401';
 
 export default function DemoPage() {
-  const params = useSearchParams();
-  const autoStart = params.get('autostart') === '1';
   const {
     phase,
     setPhase,
@@ -38,12 +35,12 @@ export default function DemoPage() {
       onStatus: appendStatus,
     });
     const closeT = openTraceStream({ onSpan: upsertSpan });
-    if (autoStart) replayIncident(INCIDENT_ID);
+    replayIncident(INCIDENT_ID);
     return () => {
       closeI();
       closeT();
     };
-  }, [autoStart, setPhase, setSignal, setContext, setHypothesis, setAction, upsertSpan, appendStatus]);
+  }, [setPhase, setSignal, setContext, setHypothesis, setAction, upsertSpan, appendStatus]);
 
   async function onReplay() {
     reset();

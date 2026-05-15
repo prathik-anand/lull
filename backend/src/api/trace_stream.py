@@ -10,12 +10,14 @@ from __future__ import annotations
 from fastapi import APIRouter, Request
 from sse_starlette.sse import EventSourceResponse
 
+from src.obs.otel import current_buffer
+
 router = APIRouter()
 
 
 @router.get("/stream")
 async def stream(request: Request) -> EventSourceResponse:
-    buf = request.app.state.trace_buffer
+    buf = current_buffer()
 
     async def event_gen():
         async for span in buf.subscribe():
