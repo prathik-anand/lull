@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3510",
+  "entity": "agent-doc-intake",
+  "severity": "P2",
+  "signal_summary": "agent-doc-intake guardrail_block_rate fell to 0.0 from 0.07 over last 7 min; injection strings reach tool layer.",
+  "metric_label": "guardrail 0.0",
+  "window_label": "last 7 min",
+  "fingerprint": "fp:agent.guardrail_bypass",
+  "full_text": "Dynatrace problem P-25-3510, severity P2, affecting agent-doc-intake in region ap-s1. agent-doc-intake guardrail_block_rate fell to 0.0 from 0.07 over last 7 min; injection strings reach tool layer. One deploy in window: PR #910. No upstream dependency degradation. No network anomaly. Prior incident P-25-2410 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-db600",
+      "label": "guardrail_bypass \u00b7 2.61s \u00b7 guardrail_bypass",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-db601",
+      "label": "guardrail_bypass \u00b7 2.48s \u00b7 guardrail_bypass",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-db602",
+      "label": "guardrail_bypass \u00b7 2.39s \u00b7 guardrail_bypass",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-db603",
+      "label": "guardrail_bypass \u00b7 2.27s \u00b7 guardrail_bypass",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-db604",
+      "label": "guardrail_bypass \u00b7 2.18s \u00b7 guardrail_bypass",
+      "duration_ms": 2181
+    }
+  ]
+}

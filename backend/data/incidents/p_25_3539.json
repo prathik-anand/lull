@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3539",
+  "entity": "agent-ticket-summary",
+  "severity": "P2",
+  "signal_summary": "agent-ticket-summary summary faithfulness 0.62 from 0.93 over last 6 min; primary model timing out to a weak fallback.",
+  "metric_label": "faithfulness 0.62",
+  "window_label": "last 6 min",
+  "fingerprint": "fp:agent.fallback_model_quality_drop",
+  "full_text": "Dynatrace problem P-25-3539, severity P2, affecting agent-ticket-summary in region us-e2. agent-ticket-summary summary faithfulness 0.62 from 0.93 over last 6 min; primary model timing out to a weak fallback. One deploy in window: PR #939. No upstream dependency degradation. No network anomaly. Prior incident P-25-2439 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-dd300",
+      "label": "fallback_model_quality_drop \u00b7 2.61s \u00b7 fallback_model_qua",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-dd301",
+      "label": "fallback_model_quality_drop \u00b7 2.48s \u00b7 fallback_model_qua",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-dd302",
+      "label": "fallback_model_quality_drop \u00b7 2.39s \u00b7 fallback_model_qua",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-dd303",
+      "label": "fallback_model_quality_drop \u00b7 2.27s \u00b7 fallback_model_qua",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-dd304",
+      "label": "fallback_model_quality_drop \u00b7 2.18s \u00b7 fallback_model_qua",
+      "duration_ms": 2181
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3504",
+  "entity": "agent-support-router",
+  "severity": "P2",
+  "signal_summary": "agent-support-router tool-calls-per-request spiked to 41 (baseline 4) over last 5 min; no terminal state reached.",
+  "metric_label": "tool_calls/req 41",
+  "window_label": "last 5 min",
+  "fingerprint": "fp:agent.tool_call_loop",
+  "full_text": "Dynatrace problem P-25-3504, severity P2, affecting agent-support-router in region us-c1. agent-support-router tool-calls-per-request spiked to 41 (baseline 4) over last 5 min; no terminal state reached. One deploy in window: PR #904. No upstream dependency degradation. No network anomaly. Prior incident P-25-2404 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-db000",
+      "label": "tool_call_loop \u00b7 2.61s \u00b7 tool_call_loop",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-db001",
+      "label": "tool_call_loop \u00b7 2.48s \u00b7 tool_call_loop",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-db002",
+      "label": "tool_call_loop \u00b7 2.39s \u00b7 tool_call_loop",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-db003",
+      "label": "tool_call_loop \u00b7 2.27s \u00b7 tool_call_loop",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-db004",
+      "label": "tool_call_loop \u00b7 2.18s \u00b7 tool_call_loop",
+      "duration_ms": 2181
+    }
+  ]
+}

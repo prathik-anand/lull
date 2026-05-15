@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3521",
+  "signal": {
+    "text": "agent-sql-copilot tool-arg schema-failure rate 0.38 over last 4 min; model invents non-existent column names.",
+    "metric": "arg_schema_fail 0.38",
+    "window": "last 4 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dc100",
+        "label": "hallucinated_tool_args \u00b7 2.61s \u00b7 hallucinated_tool_"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dc101",
+        "label": "hallucinated_tool_args \u00b7 2.48s \u00b7 hallucinated_tool_"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #921 (dev0@)",
+      "detail": "Swap the schema doc for a summarized version to save tokens.",
+      "age": "19m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "921",
+        "label": "Swap the schema doc for a summarized version to save tokens."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2421 \u00b7 similarity 0.90",
+      "detail": "Summarized schema dropped column names; the model now hallucinates plausible ones. (reverted)",
+      "age": "33d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2421",
+        "label": "Summarized schema dropped column names; the model now hallucinates plausible ones."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #921: Summarized schema dropped column names; the model now hallucinates plausible ones. Same fingerprint as P-25-2421 (resolved by revert).",
+    "confidence": 0.86,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "921",
+        "label": "Swap the schema doc for a summarized version to save tokens."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2421",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dc100",
+        "label": "hallucinated_tool_args on T-dc100"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dc1",
+    "label": "Approve revert of PR #921",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-921",
+    "diff_summary": "+3 / -15",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

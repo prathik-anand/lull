@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3533",
+  "entity": "agent-search-rerank",
+  "severity": "P2",
+  "signal_summary": "agent-search-rerank upstream 429 rate 0.44 over last 4 min; reranker retries amplify load into a cascade.",
+  "metric_label": "429_rate 0.44",
+  "window_label": "last 4 min",
+  "fingerprint": "fp:agent.rate_limit_cascade",
+  "full_text": "Dynatrace problem P-25-3533, severity P2, affecting agent-search-rerank in region eu-w4. agent-search-rerank upstream 429 rate 0.44 over last 4 min; reranker retries amplify load into a cascade. One deploy in window: PR #933. No upstream dependency degradation. No network anomaly. Prior incident P-25-2433 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-dcd00",
+      "label": "rate_limit_cascade \u00b7 2.61s \u00b7 rate_limit_cascade",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-dcd01",
+      "label": "rate_limit_cascade \u00b7 2.48s \u00b7 rate_limit_cascade",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-dcd02",
+      "label": "rate_limit_cascade \u00b7 2.39s \u00b7 rate_limit_cascade",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-dcd03",
+      "label": "rate_limit_cascade \u00b7 2.27s \u00b7 rate_limit_cascade",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-dcd04",
+      "label": "rate_limit_cascade \u00b7 2.18s \u00b7 rate_limit_cascade",
+      "duration_ms": 2181
+    }
+  ]
+}

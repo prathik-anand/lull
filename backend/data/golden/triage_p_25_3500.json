@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3500",
+  "signal": {
+    "text": "agent-checkout-sdr p95 2.31s for last 5 min (SLO 1.20s); output tokens shifted 215->598 median.",
+    "metric": "p95 2.31s",
+    "window": "last 5 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dac00",
+        "label": "token_explosion \u00b7 2.61s \u00b7 token_explosion"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dac01",
+        "label": "token_explosion \u00b7 2.48s \u00b7 token_explosion"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #900 (dev0@)",
+      "detail": "Trim system prompt to fit new context budget; -280 tokens.",
+      "age": "38m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "900",
+        "label": "Trim system prompt to fit new context budget; -280 tokens."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2400 \u00b7 similarity 0.96",
+      "detail": "Prompt-shortening made the model over-generate to fill context, doubling latency. (reverted)",
+      "age": "12d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2400",
+        "label": "Prompt-shortening made the model over-generate to fill context, doubling latency."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #900: Prompt-shortening made the model over-generate to fill context, doubling latency. Same fingerprint as P-25-2400 (resolved by revert).",
+    "confidence": 0.83,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "900",
+        "label": "Trim system prompt to fit new context budget; -280 tokens."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2400",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dac00",
+        "label": "token_explosion on T-dac00"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dac",
+    "label": "Approve rollback of PR #900",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-900",
+    "diff_summary": "+3 / -15",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

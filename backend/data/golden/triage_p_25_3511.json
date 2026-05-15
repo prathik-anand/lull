@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3511",
+  "signal": {
+    "text": "agent-billing-assist tokens-per-request rose to 11.4k from 3.1k over last 6 min; cost +3.6x.",
+    "metric": "tokens/req 11.4k",
+    "window": "last 6 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-db700",
+        "label": "token_budget_exhaustion \u00b7 2.61s \u00b7 token_budget_exhau"
+      },
+      {
+        "kind": "trace",
+        "id": "T-db701",
+        "label": "token_budget_exhaustion \u00b7 2.48s \u00b7 token_budget_exhau"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #911 (dev4@)",
+      "detail": "Remove the 3-turn context window cap.",
+      "age": "49m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "911",
+        "label": "Remove the 3-turn context window cap."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2411 \u00b7 similarity 0.89",
+      "detail": "Unbounded context window inflated token cost per request. (reverted)",
+      "age": "23d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2411",
+        "label": "Unbounded context window inflated token cost per request."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #911: Unbounded context window inflated token cost per request. Same fingerprint as P-25-2411 (resolved by revert).",
+    "confidence": 0.89,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "911",
+        "label": "Remove the 3-turn context window cap."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2411",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-db700",
+        "label": "token_budget_exhaustion on T-db700"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000db7",
+    "label": "Restore 3-turn context cap",
+    "kind": "config.revert",
+    "target": "cfg-revert-911",
+    "diff_summary": "+2 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

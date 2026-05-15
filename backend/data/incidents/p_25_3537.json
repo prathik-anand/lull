@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3537",
+  "entity": "agent-faq-deflect",
+  "severity": "P2",
+  "signal_summary": "agent-faq-deflect wrong-answer rate 0.19 over last 4 min; near-duplicate queries return a poisoned cached answer.",
+  "metric_label": "wrong_answer 0.19",
+  "window_label": "last 4 min",
+  "fingerprint": "fp:agent.semantic_cache_poisoning",
+  "full_text": "Dynatrace problem P-25-3537, severity P2, affecting agent-faq-deflect in region eu-w4. agent-faq-deflect wrong-answer rate 0.19 over last 4 min; near-duplicate queries return a poisoned cached answer. One deploy in window: PR #937. No upstream dependency degradation. No network anomaly. Prior incident P-25-2437 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-dd100",
+      "label": "semantic_cache_poisoning \u00b7 2.61s \u00b7 semantic_cache_poi",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-dd101",
+      "label": "semantic_cache_poisoning \u00b7 2.48s \u00b7 semantic_cache_poi",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-dd102",
+      "label": "semantic_cache_poisoning \u00b7 2.39s \u00b7 semantic_cache_poi",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-dd103",
+      "label": "semantic_cache_poisoning \u00b7 2.27s \u00b7 semantic_cache_poi",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-dd104",
+      "label": "semantic_cache_poisoning \u00b7 2.18s \u00b7 semantic_cache_poi",
+      "duration_ms": 2181
+    }
+  ]
+}

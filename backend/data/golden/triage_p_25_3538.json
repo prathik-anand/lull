@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3538",
+  "signal": {
+    "text": "agent-ticket-summary summary faithfulness 0.62 from 0.93 over last 7 min; primary model timing out to a weak fallback.",
+    "metric": "faithfulness 0.62",
+    "window": "last 7 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dd200",
+        "label": "fallback_model_quality_drop \u00b7 2.61s \u00b7 fallback_model_qua"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dd201",
+        "label": "fallback_model_quality_drop \u00b7 2.48s \u00b7 fallback_model_qua"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #938 (dev3@)",
+      "detail": "Lower primary-model timeout 8s -> 1.5s.",
+      "age": "36m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "938",
+        "label": "Lower primary-model timeout 8s -> 1.5s."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2438 \u00b7 similarity 0.89",
+      "detail": "Tight timeout pushed most traffic to the weaker fallback model. (reverted)",
+      "age": "50d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2438",
+        "label": "Tight timeout pushed most traffic to the weaker fallback model."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #938: Tight timeout pushed most traffic to the weaker fallback model. Same fingerprint as P-25-2438 (resolved by revert).",
+    "confidence": 0.87,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "938",
+        "label": "Lower primary-model timeout 8s -> 1.5s."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2438",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dd200",
+        "label": "fallback_model_quality_drop on T-dd200"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dd2",
+    "label": "Restore 8s primary timeout",
+    "kind": "config.revert",
+    "target": "cfg-revert-938",
+    "diff_summary": "+2 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

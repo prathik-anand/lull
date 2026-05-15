@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3525",
+  "signal": {
+    "text": "agent-onboarding-kyc answer-completeness 0.58 from 0.94 over last 4 min; late-context fields silently dropped.",
+    "metric": "answer_completeness 0.58",
+    "window": "last 4 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dc500",
+        "label": "context_truncation \u00b7 2.61s \u00b7 context_truncation"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dc501",
+        "label": "context_truncation \u00b7 2.48s \u00b7 context_truncation"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #925 (dev4@)",
+      "detail": "Lower max_input_tokens from 32k to 8k for cost.",
+      "age": "23m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "925",
+        "label": "Lower max_input_tokens from 32k to 8k for cost."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2425 \u00b7 similarity 0.94",
+      "detail": "Aggressive input cap truncated the document tail, dropping required KYC fields. (reverted)",
+      "age": "37d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2425",
+        "label": "Aggressive input cap truncated the document tail, dropping required KYC fields."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #925: Aggressive input cap truncated the document tail, dropping required KYC fields. Same fingerprint as P-25-2425 (resolved by revert).",
+    "confidence": 0.87,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "925",
+        "label": "Lower max_input_tokens from 32k to 8k for cost."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2425",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dc500",
+        "label": "context_truncation on T-dc500"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dc5",
+    "label": "Restore 32k input budget",
+    "kind": "config.revert",
+    "target": "cfg-revert-925",
+    "diff_summary": "+2 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

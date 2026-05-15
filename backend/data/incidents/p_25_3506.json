@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3506",
+  "entity": "agent-rag-answers",
+  "severity": "P2",
+  "signal_summary": "agent-rag-answers embedding cache_hit collapsed to 0.04 from 0.93 over last 7 min; latency +3.1x.",
+  "metric_label": "cache_hit 0.04",
+  "window_label": "last 7 min",
+  "fingerprint": "fp:agent.embedding_cache_miss",
+  "full_text": "Dynatrace problem P-25-3506, severity P2, affecting agent-rag-answers in region ap-s1. agent-rag-answers embedding cache_hit collapsed to 0.04 from 0.93 over last 7 min; latency +3.1x. One deploy in window: PR #906. No upstream dependency degradation. No network anomaly. Prior incident P-25-2406 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-db200",
+      "label": "embedding_cache_miss \u00b7 2.61s \u00b7 embedding_cache_mi",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-db201",
+      "label": "embedding_cache_miss \u00b7 2.48s \u00b7 embedding_cache_mi",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-db202",
+      "label": "embedding_cache_miss \u00b7 2.39s \u00b7 embedding_cache_mi",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-db203",
+      "label": "embedding_cache_miss \u00b7 2.27s \u00b7 embedding_cache_mi",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-db204",
+      "label": "embedding_cache_miss \u00b7 2.18s \u00b7 embedding_cache_mi",
+      "duration_ms": 2181
+    }
+  ]
+}

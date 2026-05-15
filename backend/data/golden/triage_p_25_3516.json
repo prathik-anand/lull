@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3516",
+  "signal": {
+    "text": "agent-fraud-triage tool-call 403 rate 0.61 over last 5 min; the screening tool returns permission denied.",
+    "metric": "tool_403 0.61",
+    "window": "last 5 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dbc00",
+        "label": "tool_permission_denial \u00b7 2.61s \u00b7 tool_permission_de"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dbc01",
+        "label": "tool_permission_denial \u00b7 2.48s \u00b7 tool_permission_de"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #916 (dev2@)",
+      "detail": "Rotate the agent service identity.",
+      "age": "54m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "916",
+        "label": "Rotate the agent service identity."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2416 \u00b7 similarity 0.94",
+      "detail": "Identity rotation dropped a tool scope; the screening binding was lost. (reverted)",
+      "age": "28d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2416",
+        "label": "Identity rotation dropped a tool scope; the screening binding was lost."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #916: Identity rotation dropped a tool scope; the screening binding was lost. Same fingerprint as P-25-2416 (resolved by revert).",
+    "confidence": 0.91,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "916",
+        "label": "Rotate the agent service identity."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2416",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dbc00",
+        "label": "tool_permission_denial on T-dbc00"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dbc",
+    "label": "Re-apply prior IAM binding",
+    "kind": "config.revert",
+    "target": "cfg-revert-916",
+    "diff_summary": "+2 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

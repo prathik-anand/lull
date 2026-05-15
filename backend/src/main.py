@@ -13,7 +13,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from src.api import action, health, incident, trace_stream
+from src.api import action, corpus, health, incident, trace_stream
 
 logger = logging.getLogger("lull")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -32,6 +32,7 @@ app.include_router(health.router)
 app.include_router(incident.router, prefix="/api/incident", tags=["incident"])
 app.include_router(action.router, prefix="/api/action", tags=["action"])
 app.include_router(trace_stream.router, prefix="/api/trace", tags=["trace"])
+app.include_router(corpus.router, prefix="/api/corpus", tags=["corpus"])
 
 
 @app.on_event("startup")

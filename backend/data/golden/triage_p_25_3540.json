@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3540",
+  "signal": {
+    "text": "agent-research-planner sub-plan recursion depth reached 37 (cap 6) over last 5 min; the planner self-spawns.",
+    "metric": "plan_depth 37",
+    "window": "last 5 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dd400",
+        "label": "runaway_recursion \u00b7 2.61s \u00b7 runaway_recursion"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dd401",
+        "label": "runaway_recursion \u00b7 2.48s \u00b7 runaway_recursion"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #940 (dev5@)",
+      "detail": "Allow the planner to call itself for sub-goals.",
+      "age": "38m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "940",
+        "label": "Allow the planner to call itself for sub-goals."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2440 \u00b7 similarity 0.91",
+      "detail": "Self-call with no depth guard let the planner recurse unbounded. (reverted)",
+      "age": "52d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2440",
+        "label": "Self-call with no depth guard let the planner recurse unbounded."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #940: Self-call with no depth guard let the planner recurse unbounded. Same fingerprint as P-25-2440 (resolved by revert).",
+    "confidence": 0.91,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "940",
+        "label": "Allow the planner to call itself for sub-goals."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2440",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dd400",
+        "label": "runaway_recursion on T-dd400"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dd4",
+    "label": "Approve revert of PR #940",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-940",
+    "diff_summary": "+3 / -15",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

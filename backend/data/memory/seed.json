@@ -40,5 +40,390 @@
     "root_cause": "Identity rotation dropped a tool scope; re-applied the prior binding policy.",
     "age": "27d ago",
     "similarity": 0.92
+  },
+  {
+    "id": "P-25-3500",
+    "fingerprint": "fp:agent.over_generation.token_explosion",
+    "root_cause": "Prompt-shortening made the model over-generate to fill context, doubling latency.",
+    "age": "12d ago",
+    "similarity": 0.88
+  },
+  {
+    "id": "P-25-3501",
+    "fingerprint": "fp:agent.over_generation.token_explosion",
+    "root_cause": "Prompt-shortening made the model over-generate to fill context, doubling latency.",
+    "age": "13d ago",
+    "similarity": 0.89
+  },
+  {
+    "id": "P-25-3502",
+    "fingerprint": "fp:agent.tool_call_loop",
+    "root_cause": "Missing terminal-state guard let the tool-call retry loop run unbounded.",
+    "age": "14d ago",
+    "similarity": 0.9
+  },
+  {
+    "id": "P-25-3503",
+    "fingerprint": "fp:agent.tool_call_loop",
+    "root_cause": "Missing terminal-state guard let the tool-call retry loop run unbounded.",
+    "age": "15d ago",
+    "similarity": 0.91
+  },
+  {
+    "id": "P-25-3504",
+    "fingerprint": "fp:agent.tool_call_loop",
+    "root_cause": "Missing terminal-state guard let the tool-call retry loop run unbounded.",
+    "age": "16d ago",
+    "similarity": 0.92
+  },
+  {
+    "id": "P-25-3505",
+    "fingerprint": "fp:agent.embedding_cache_miss",
+    "root_cause": "New cache-key derivation invalidated every embedding cache entry.",
+    "age": "17d ago",
+    "similarity": 0.93
+  },
+  {
+    "id": "P-25-3506",
+    "fingerprint": "fp:agent.embedding_cache_miss",
+    "root_cause": "New cache-key derivation invalidated every embedding cache entry.",
+    "age": "18d ago",
+    "similarity": 0.94
+  },
+  {
+    "id": "P-25-3507",
+    "fingerprint": "fp:agent.embedding_cache_miss",
+    "root_cause": "New cache-key derivation invalidated every embedding cache entry.",
+    "age": "19d ago",
+    "similarity": 0.95
+  },
+  {
+    "id": "P-25-3508",
+    "fingerprint": "fp:agent.guardrail_bypass",
+    "root_cause": "Sanitizer refactor silently dropped the injection-pattern regex set.",
+    "age": "20d ago",
+    "similarity": 0.96
+  },
+  {
+    "id": "P-25-3509",
+    "fingerprint": "fp:agent.guardrail_bypass",
+    "root_cause": "Sanitizer refactor silently dropped the injection-pattern regex set.",
+    "age": "21d ago",
+    "similarity": 0.86
+  },
+  {
+    "id": "P-25-3510",
+    "fingerprint": "fp:agent.guardrail_bypass",
+    "root_cause": "Sanitizer refactor silently dropped the injection-pattern regex set.",
+    "age": "22d ago",
+    "similarity": 0.87
+  },
+  {
+    "id": "P-25-3511",
+    "fingerprint": "fp:agent.token_budget_exhaustion",
+    "root_cause": "Unbounded context window inflated token cost per request.",
+    "age": "23d ago",
+    "similarity": 0.88
+  },
+  {
+    "id": "P-25-3512",
+    "fingerprint": "fp:agent.token_budget_exhaustion",
+    "root_cause": "Unbounded context window inflated token cost per request.",
+    "age": "24d ago",
+    "similarity": 0.89
+  },
+  {
+    "id": "P-25-3513",
+    "fingerprint": "fp:agent.token_budget_exhaustion",
+    "root_cause": "Unbounded context window inflated token cost per request.",
+    "age": "25d ago",
+    "similarity": 0.9
+  },
+  {
+    "id": "P-25-3514",
+    "fingerprint": "fp:agent.tool_permission_denial",
+    "root_cause": "Identity rotation dropped a tool scope; the screening binding was lost.",
+    "age": "26d ago",
+    "similarity": 0.91
+  },
+  {
+    "id": "P-25-3515",
+    "fingerprint": "fp:agent.tool_permission_denial",
+    "root_cause": "Identity rotation dropped a tool scope; the screening binding was lost.",
+    "age": "27d ago",
+    "similarity": 0.92
+  },
+  {
+    "id": "P-25-3516",
+    "fingerprint": "fp:agent.tool_permission_denial",
+    "root_cause": "Identity rotation dropped a tool scope; the screening binding was lost.",
+    "age": "28d ago",
+    "similarity": 0.93
+  },
+  {
+    "id": "P-25-3517",
+    "fingerprint": "fp:agent.prompt_injection_exfiltration",
+    "root_cause": "New passthrough let injected instructions in inbound mail exfiltrate the system prompt.",
+    "age": "29d ago",
+    "similarity": 0.94
+  },
+  {
+    "id": "P-25-3518",
+    "fingerprint": "fp:agent.prompt_injection_exfiltration",
+    "root_cause": "New passthrough let injected instructions in inbound mail exfiltrate the system prompt.",
+    "age": "30d ago",
+    "similarity": 0.95
+  },
+  {
+    "id": "P-25-3519",
+    "fingerprint": "fp:agent.prompt_injection_exfiltration",
+    "root_cause": "New passthrough let injected instructions in inbound mail exfiltrate the system prompt.",
+    "age": "31d ago",
+    "similarity": 0.96
+  },
+  {
+    "id": "P-25-3520",
+    "fingerprint": "fp:agent.hallucinated_tool_args",
+    "root_cause": "Summarized schema dropped column names; the model now hallucinates plausible ones.",
+    "age": "32d ago",
+    "similarity": 0.86
+  },
+  {
+    "id": "P-25-3521",
+    "fingerprint": "fp:agent.hallucinated_tool_args",
+    "root_cause": "Summarized schema dropped column names; the model now hallucinates plausible ones.",
+    "age": "33d ago",
+    "similarity": 0.87
+  },
+  {
+    "id": "P-25-3522",
+    "fingerprint": "fp:agent.hallucinated_tool_args",
+    "root_cause": "Summarized schema dropped column names; the model now hallucinates plausible ones.",
+    "age": "34d ago",
+    "similarity": 0.88
+  },
+  {
+    "id": "P-25-3523",
+    "fingerprint": "fp:agent.context_truncation",
+    "root_cause": "Aggressive input cap truncated the document tail, dropping required KYC fields.",
+    "age": "35d ago",
+    "similarity": 0.89
+  },
+  {
+    "id": "P-25-3524",
+    "fingerprint": "fp:agent.context_truncation",
+    "root_cause": "Aggressive input cap truncated the document tail, dropping required KYC fields.",
+    "age": "36d ago",
+    "similarity": 0.9
+  },
+  {
+    "id": "P-25-3525",
+    "fingerprint": "fp:agent.context_truncation",
+    "root_cause": "Aggressive input cap truncated the document tail, dropping required KYC fields.",
+    "age": "37d ago",
+    "similarity": 0.91
+  },
+  {
+    "id": "P-25-3526",
+    "fingerprint": "fp:agent.retrieval_drift",
+    "root_cause": "The new index alias resolved to an un-reindexed snapshot; retrieval drifted stale.",
+    "age": "38d ago",
+    "similarity": 0.92
+  },
+  {
+    "id": "P-25-3527",
+    "fingerprint": "fp:agent.retrieval_drift",
+    "root_cause": "The new index alias resolved to an un-reindexed snapshot; retrieval drifted stale.",
+    "age": "39d ago",
+    "similarity": 0.93
+  },
+  {
+    "id": "P-25-3528",
+    "fingerprint": "fp:agent.retrieval_drift",
+    "root_cause": "The new index alias resolved to an un-reindexed snapshot; retrieval drifted stale.",
+    "age": "40d ago",
+    "similarity": 0.94
+  },
+  {
+    "id": "P-25-3529",
+    "fingerprint": "fp:agent.model_version_regression",
+    "root_cause": "'latest' alias floated to an un-validated model revision with weaker recall.",
+    "age": "41d ago",
+    "similarity": 0.95
+  },
+  {
+    "id": "P-25-3530",
+    "fingerprint": "fp:agent.model_version_regression",
+    "root_cause": "'latest' alias floated to an un-validated model revision with weaker recall.",
+    "age": "42d ago",
+    "similarity": 0.96
+  },
+  {
+    "id": "P-25-3531",
+    "fingerprint": "fp:agent.rate_limit_cascade",
+    "root_cause": "Higher fan-out blew the rerank rate limit; blind retries cascaded the failure.",
+    "age": "43d ago",
+    "similarity": 0.86
+  },
+  {
+    "id": "P-25-3532",
+    "fingerprint": "fp:agent.rate_limit_cascade",
+    "root_cause": "Higher fan-out blew the rerank rate limit; blind retries cascaded the failure.",
+    "age": "44d ago",
+    "similarity": 0.87
+  },
+  {
+    "id": "P-25-3533",
+    "fingerprint": "fp:agent.rate_limit_cascade",
+    "root_cause": "Higher fan-out blew the rerank rate limit; blind retries cascaded the failure.",
+    "age": "45d ago",
+    "similarity": 0.88
+  },
+  {
+    "id": "P-25-3534",
+    "fingerprint": "fp:agent.function_schema_drift",
+    "root_cause": "Server param rename diverged from the tool schema the model is prompted with.",
+    "age": "46d ago",
+    "similarity": 0.89
+  },
+  {
+    "id": "P-25-3535",
+    "fingerprint": "fp:agent.function_schema_drift",
+    "root_cause": "Server param rename diverged from the tool schema the model is prompted with.",
+    "age": "47d ago",
+    "similarity": 0.9
+  },
+  {
+    "id": "P-25-3536",
+    "fingerprint": "fp:agent.semantic_cache_poisoning",
+    "root_cause": "Loose similarity threshold served one bad answer to many distinct queries.",
+    "age": "48d ago",
+    "similarity": 0.91
+  },
+  {
+    "id": "P-25-3537",
+    "fingerprint": "fp:agent.semantic_cache_poisoning",
+    "root_cause": "Loose similarity threshold served one bad answer to many distinct queries.",
+    "age": "49d ago",
+    "similarity": 0.92
+  },
+  {
+    "id": "P-25-3538",
+    "fingerprint": "fp:agent.fallback_model_quality_drop",
+    "root_cause": "Tight timeout pushed most traffic to the weaker fallback model.",
+    "age": "50d ago",
+    "similarity": 0.93
+  },
+  {
+    "id": "P-25-3539",
+    "fingerprint": "fp:agent.fallback_model_quality_drop",
+    "root_cause": "Tight timeout pushed most traffic to the weaker fallback model.",
+    "age": "51d ago",
+    "similarity": 0.94
+  },
+  {
+    "id": "P-25-3540",
+    "fingerprint": "fp:agent.runaway_recursion",
+    "root_cause": "Self-call with no depth guard let the planner recurse unbounded.",
+    "age": "52d ago",
+    "similarity": 0.95
+  },
+  {
+    "id": "P-25-3541",
+    "fingerprint": "fp:agent.runaway_recursion",
+    "root_cause": "Self-call with no depth guard let the planner recurse unbounded.",
+    "age": "53d ago",
+    "similarity": 0.96
+  },
+  {
+    "id": "P-25-3542",
+    "fingerprint": "fp:agent.stale_grounding_doc",
+    "root_cause": "Paused sync left grounding docs frozen on a withdrawn regulation revision.",
+    "age": "54d ago",
+    "similarity": 0.86
+  },
+  {
+    "id": "P-25-3543",
+    "fingerprint": "fp:agent.stale_grounding_doc",
+    "root_cause": "Paused sync left grounding docs frozen on a withdrawn regulation revision.",
+    "age": "55d ago",
+    "similarity": 0.87
+  },
+  {
+    "id": "P-25-3544",
+    "fingerprint": "fp:agent.pii_leak_in_output",
+    "root_cause": "Redaction defaulted off behind the new flag; raw PII reached responses.",
+    "age": "56d ago",
+    "similarity": 0.88
+  },
+  {
+    "id": "P-25-3545",
+    "fingerprint": "fp:agent.pii_leak_in_output",
+    "root_cause": "Redaction defaulted off behind the new flag; raw PII reached responses.",
+    "age": "57d ago",
+    "similarity": 0.89
+  },
+  {
+    "id": "P-25-3546",
+    "fingerprint": "fp:agent.retry_storm_cost_spike",
+    "root_cause": "Fixed 200ms retry removed backoff, turning transient errors into a cost storm.",
+    "age": "58d ago",
+    "similarity": 0.9
+  },
+  {
+    "id": "P-25-3547",
+    "fingerprint": "fp:agent.retry_storm_cost_spike",
+    "root_cause": "Fixed 200ms retry removed backoff, turning transient errors into a cost storm.",
+    "age": "59d ago",
+    "similarity": 0.91
+  },
+  {
+    "id": "P-25-3548",
+    "fingerprint": "fp:agent.vector_index_staleness",
+    "root_cause": "Weekly batch left the vector index stale; fresh KB articles weren't indexed.",
+    "age": "60d ago",
+    "similarity": 0.92
+  },
+  {
+    "id": "P-25-3549",
+    "fingerprint": "fp:agent.vector_index_staleness",
+    "root_cause": "Weekly batch left the vector index stale; fresh KB articles weren't indexed.",
+    "age": "61d ago",
+    "similarity": 0.93
+  },
+  {
+    "id": "P-25-3550",
+    "fingerprint": "fp:agent.vector_index_staleness",
+    "root_cause": "Weekly batch left the vector index stale; fresh KB articles weren't indexed.",
+    "age": "12d ago",
+    "similarity": 0.94
+  },
+  {
+    "id": "P-25-3551",
+    "fingerprint": "fp:agent.safety_filter_false_block",
+    "root_cause": "Over-tight safety threshold false-blocks legitimate checkout requests.",
+    "age": "13d ago",
+    "similarity": 0.95
+  },
+  {
+    "id": "P-25-3552",
+    "fingerprint": "fp:agent.safety_filter_false_block",
+    "root_cause": "Over-tight safety threshold false-blocks legitimate checkout requests.",
+    "age": "14d ago",
+    "similarity": 0.96
+  },
+  {
+    "id": "P-25-3553",
+    "fingerprint": "fp:agent.json_mode_parse_loop",
+    "root_cause": "Removing JSON response mode let the model wrap output in prose, looping the parser.",
+    "age": "15d ago",
+    "similarity": 0.86
+  },
+  {
+    "id": "P-25-3554",
+    "fingerprint": "fp:agent.json_mode_parse_loop",
+    "root_cause": "Removing JSON response mode let the model wrap output in prose, looping the parser.",
+    "age": "16d ago",
+    "similarity": 0.87
   }
 ]

@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3552",
+  "signal": {
+    "text": "agent-checkout-sdr legitimate-checkout block rate 0.28 over last 5 min; safety filter over-triggers on order notes.",
+    "metric": "false_block 0.28",
+    "window": "last 5 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-de000",
+        "label": "safety_filter_false_block \u00b7 2.61s \u00b7 safety_filter_fals"
+      },
+      {
+        "kind": "trace",
+        "id": "T-de001",
+        "label": "safety_filter_false_block \u00b7 2.48s \u00b7 safety_filter_fals"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #952 (dev3@)",
+      "detail": "Tighten the safety classifier threshold 0.8 -> 0.45.",
+      "age": "50m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "952",
+        "label": "Tighten the safety classifier threshold 0.8 -> 0.45."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2452 \u00b7 similarity 0.94",
+      "detail": "Over-tight safety threshold false-blocks legitimate checkout requests. (reverted)",
+      "age": "14d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2452",
+        "label": "Over-tight safety threshold false-blocks legitimate checkout requests."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #952: Over-tight safety threshold false-blocks legitimate checkout requests. Same fingerprint as P-25-2452 (resolved by revert).",
+    "confidence": 0.88,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "952",
+        "label": "Tighten the safety classifier threshold 0.8 -> 0.45."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2452",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-de000",
+        "label": "safety_filter_false_block on T-de000"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000de0",
+    "label": "Restore 0.8 safety threshold",
+    "kind": "config.revert",
+    "target": "cfg-revert-952",
+    "diff_summary": "+2 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

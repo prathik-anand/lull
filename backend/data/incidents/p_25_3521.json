@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3521",
+  "entity": "agent-sql-copilot",
+  "severity": "P2",
+  "signal_summary": "agent-sql-copilot tool-arg schema-failure rate 0.38 over last 4 min; model invents non-existent column names.",
+  "metric_label": "arg_schema_fail 0.38",
+  "window_label": "last 4 min",
+  "fingerprint": "fp:agent.hallucinated_tool_args",
+  "full_text": "Dynatrace problem P-25-3521, severity P2, affecting agent-sql-copilot in region eu-w4. agent-sql-copilot tool-arg schema-failure rate 0.38 over last 4 min; model invents non-existent column names. One deploy in window: PR #921. No upstream dependency degradation. No network anomaly. Prior incident P-25-2421 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-dc100",
+      "label": "hallucinated_tool_args \u00b7 2.61s \u00b7 hallucinated_tool_",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-dc101",
+      "label": "hallucinated_tool_args \u00b7 2.48s \u00b7 hallucinated_tool_",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-dc102",
+      "label": "hallucinated_tool_args \u00b7 2.39s \u00b7 hallucinated_tool_",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-dc103",
+      "label": "hallucinated_tool_args \u00b7 2.27s \u00b7 hallucinated_tool_",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-dc104",
+      "label": "hallucinated_tool_args \u00b7 2.18s \u00b7 hallucinated_tool_",
+      "duration_ms": 2181
+    }
+  ]
+}

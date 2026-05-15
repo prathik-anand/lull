@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3552",
+  "entity": "agent-checkout-sdr",
+  "severity": "P2",
+  "signal_summary": "agent-checkout-sdr legitimate-checkout block rate 0.28 over last 5 min; safety filter over-triggers on order notes.",
+  "metric_label": "false_block 0.28",
+  "window_label": "last 5 min",
+  "fingerprint": "fp:agent.safety_filter_false_block",
+  "full_text": "Dynatrace problem P-25-3552, severity P2, affecting agent-checkout-sdr in region us-c1. agent-checkout-sdr legitimate-checkout block rate 0.28 over last 5 min; safety filter over-triggers on order notes. One deploy in window: PR #952. No upstream dependency degradation. No network anomaly. Prior incident P-25-2452 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-de000",
+      "label": "safety_filter_false_block \u00b7 2.61s \u00b7 safety_filter_fals",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-de001",
+      "label": "safety_filter_false_block \u00b7 2.48s \u00b7 safety_filter_fals",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-de002",
+      "label": "safety_filter_false_block \u00b7 2.39s \u00b7 safety_filter_fals",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-de003",
+      "label": "safety_filter_false_block \u00b7 2.27s \u00b7 safety_filter_fals",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-de004",
+      "label": "safety_filter_false_block \u00b7 2.18s \u00b7 safety_filter_fals",
+      "duration_ms": 2181
+    }
+  ]
+}

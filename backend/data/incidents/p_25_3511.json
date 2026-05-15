@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3511",
+  "entity": "agent-billing-assist",
+  "severity": "P1",
+  "signal_summary": "agent-billing-assist tokens-per-request rose to 11.4k from 3.1k over last 6 min; cost +3.6x.",
+  "metric_label": "tokens/req 11.4k",
+  "window_label": "last 6 min",
+  "fingerprint": "fp:agent.token_budget_exhaustion",
+  "full_text": "Dynatrace problem P-25-3511, severity P1, affecting agent-billing-assist in region us-e2. agent-billing-assist tokens-per-request rose to 11.4k from 3.1k over last 6 min; cost +3.6x. One deploy in window: PR #911. No upstream dependency degradation. No network anomaly. Prior incident P-25-2411 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-db700",
+      "label": "token_budget_exhaustion \u00b7 2.61s \u00b7 token_budget_exhau",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-db701",
+      "label": "token_budget_exhaustion \u00b7 2.48s \u00b7 token_budget_exhau",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-db702",
+      "label": "token_budget_exhaustion \u00b7 2.39s \u00b7 token_budget_exhau",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-db703",
+      "label": "token_budget_exhaustion \u00b7 2.27s \u00b7 token_budget_exhau",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-db704",
+      "label": "token_budget_exhaustion \u00b7 2.18s \u00b7 token_budget_exhau",
+      "duration_ms": 2181
+    }
+  ]
+}

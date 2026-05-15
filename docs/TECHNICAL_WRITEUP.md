@@ -98,7 +98,15 @@ For the recorded demo video, the agent's outputs must be reproducible run-to-run
 
 The video is captured with no API key. Judges installing on their own credentials get the live Gemini path automatically.
 
-## 5. What this codebase deliberately does not include
+## 5. The ground-truth incident corpus
+
+`scripts/build_corpus.py` is a deterministic, seeded generator that mints the curated tier of `data/incidents/`, `data/golden/`, the `data/memory/seed.json` recall store, and the `data/corpus_index.json` manifest. It is *additive by construction*: a `LOCKED_INCIDENTS` / `LOCKED_PRIORS` guard makes it structurally impossible to mutate the canonical demo incident (`P-25-3401`), its golden, or the original six recall priors — so the recorded demo replays byte-identically no matter how the corpus grows.
+
+The design decision that matters: the corpus is baselined **by the shipped scorer, not a separate evaluation harness**. `corpus_index.json` stores, per incident, the `faithfulness`/`groundedness` that `src.obs.phoenix.score_hypothesis` returns for that golden — the exact function the live `<EvalPane />` calls during the demo. `tests/test_corpus.py` then asserts the manifest equals a fresh score (no index/scorer drift), enforces the curated floor (≥3 citations, f ≥ 0.90, g ≥ 0.80 across ≥50 curated incidents and ≥20 fingerprints), and pins `P-25-3401` to exactly 0.94 / 0.91. A scorer change that would desync the demo's on-screen numbers from the narration/README now fails CI instead of shipping.
+
+`GET /api/corpus/stats` reads the manifest read-only so the moat is inspectable without reading the repo.
+
+## 6. What this codebase deliberately does not include
 
 - A "memory editor" UI — incident memory is a system property, not a user-facing feature.
 - A Slack/Teams integration — orchestration is intentionally limited to the inputs (Dynatrace), the action target (GitLab), and the memory store (MongoDB). Cross-channel routing is a productization concern beyond what the demo gates.

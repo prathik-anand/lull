@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3509",
+  "signal": {
+    "text": "agent-doc-intake guardrail_block_rate fell to 0.0 from 0.07 over last 4 min; injection strings reach tool layer.",
+    "metric": "guardrail 0.0",
+    "window": "last 4 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-db500",
+        "label": "guardrail_bypass \u00b7 2.61s \u00b7 guardrail_bypass"
+      },
+      {
+        "kind": "trace",
+        "id": "T-db501",
+        "label": "guardrail_bypass \u00b7 2.48s \u00b7 guardrail_bypass"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #909 (dev2@)",
+      "detail": "Refactor input sanitizer.",
+      "age": "47m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "909",
+        "label": "Refactor input sanitizer."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2409 \u00b7 similarity 0.96",
+      "detail": "Sanitizer refactor silently dropped the injection-pattern regex set. (reverted)",
+      "age": "21d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2409",
+        "label": "Sanitizer refactor silently dropped the injection-pattern regex set."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #909: Sanitizer refactor silently dropped the injection-pattern regex set. Same fingerprint as P-25-2409 (resolved by revert).",
+    "confidence": 0.92,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "909",
+        "label": "Refactor input sanitizer."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2409",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-db500",
+        "label": "guardrail_bypass on T-db500"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000db5",
+    "label": "Approve rollback of PR #909",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-909",
+    "diff_summary": "+3 / -15",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3554",
+  "signal": {
+    "text": "agent-data-mapper structured-output parse-retry rate 0.46 over last 7 min; model emits prose around the JSON.",
+    "metric": "parse_retry 0.46",
+    "window": "last 7 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-de200",
+        "label": "json_mode_parse_loop \u00b7 2.61s \u00b7 json_mode_parse_lo"
+      },
+      {
+        "kind": "trace",
+        "id": "T-de201",
+        "label": "json_mode_parse_loop \u00b7 2.48s \u00b7 json_mode_parse_lo"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #954 (dev5@)",
+      "detail": "Drop response_mime_type=application/json to allow tool-call mixing.",
+      "age": "52m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "954",
+        "label": "Drop response_mime_type=application/json to allow tool-call mixing."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2454 \u00b7 similarity 0.96",
+      "detail": "Removing JSON response mode let the model wrap output in prose, looping the parser. (reverted)",
+      "age": "16d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2454",
+        "label": "Removing JSON response mode let the model wrap output in prose, looping the parser."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #954: Removing JSON response mode let the model wrap output in prose, looping the parser. Same fingerprint as P-25-2454 (resolved by revert).",
+    "confidence": 0.9,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "954",
+        "label": "Drop response_mime_type=application/json to allow tool-call mixing."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2454",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-de200",
+        "label": "json_mode_parse_loop on T-de200"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000de2",
+    "label": "Approve revert of PR #954",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-954",
+    "diff_summary": "+3 / -15",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

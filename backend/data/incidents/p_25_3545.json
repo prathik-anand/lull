@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3545",
+  "entity": "agent-claims-intake",
+  "severity": "P2",
+  "signal_summary": "agent-claims-intake responses emitting raw PII at rate 0.12 over last 4 min; redaction pass not applied.",
+  "metric_label": "pii_emit 0.12",
+  "window_label": "last 4 min",
+  "fingerprint": "fp:agent.pii_leak_in_output",
+  "full_text": "Dynatrace problem P-25-3545, severity P2, affecting agent-claims-intake in region eu-w4. agent-claims-intake responses emitting raw PII at rate 0.12 over last 4 min; redaction pass not applied. One deploy in window: PR #945. No upstream dependency degradation. No network anomaly. Prior incident P-25-2445 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-dd900",
+      "label": "pii_leak_in_output \u00b7 2.61s \u00b7 pii_leak_in_output",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-dd901",
+      "label": "pii_leak_in_output \u00b7 2.48s \u00b7 pii_leak_in_output",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-dd902",
+      "label": "pii_leak_in_output \u00b7 2.39s \u00b7 pii_leak_in_output",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-dd903",
+      "label": "pii_leak_in_output \u00b7 2.27s \u00b7 pii_leak_in_output",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-dd904",
+      "label": "pii_leak_in_output \u00b7 2.18s \u00b7 pii_leak_in_output",
+      "duration_ms": 2181
+    }
+  ]
+}

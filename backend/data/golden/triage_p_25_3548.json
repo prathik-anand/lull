@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3548",
+  "signal": {
+    "text": "agent-kb-assist recall@5 0.51 from 0.90 over last 5 min; new KB articles never surface in retrieval.",
+    "metric": "recall@5 0.51",
+    "window": "last 5 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-ddc00",
+        "label": "vector_index_staleness \u00b7 2.61s \u00b7 vector_index_stale"
+      },
+      {
+        "kind": "trace",
+        "id": "T-ddc01",
+        "label": "vector_index_staleness \u00b7 2.48s \u00b7 vector_index_stale"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #948 (dev6@)",
+      "detail": "Switch index build from streaming to a weekly batch.",
+      "age": "46m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "948",
+        "label": "Switch index build from streaming to a weekly batch."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2448 \u00b7 similarity 0.90",
+      "detail": "Weekly batch left the vector index stale; fresh KB articles weren't indexed. (reverted)",
+      "age": "60d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2448",
+        "label": "Weekly batch left the vector index stale; fresh KB articles weren't indexed."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #948: Weekly batch left the vector index stale; fresh KB articles weren't indexed. Same fingerprint as P-25-2448 (resolved by revert).",
+    "confidence": 0.86,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "948",
+        "label": "Switch index build from streaming to a weekly batch."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2448",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-ddc00",
+        "label": "vector_index_staleness on T-ddc00"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000ddc",
+    "label": "Restore streaming index build",
+    "kind": "config.revert",
+    "target": "cfg-revert-948",
+    "diff_summary": "+2 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

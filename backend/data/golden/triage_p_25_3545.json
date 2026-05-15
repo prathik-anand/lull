@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3545",
+  "signal": {
+    "text": "agent-claims-intake responses emitting raw PII at rate 0.12 over last 4 min; redaction pass not applied.",
+    "metric": "pii_emit 0.12",
+    "window": "last 4 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dd900",
+        "label": "pii_leak_in_output \u00b7 2.61s \u00b7 pii_leak_in_output"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dd901",
+        "label": "pii_leak_in_output \u00b7 2.48s \u00b7 pii_leak_in_output"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #945 (dev3@)",
+      "detail": "Move the redaction pass behind a feature flag, defaulted off.",
+      "age": "43m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "945",
+        "label": "Move the redaction pass behind a feature flag, defaulted off."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2445 \u00b7 similarity 0.96",
+      "detail": "Redaction defaulted off behind the new flag; raw PII reached responses. (reverted)",
+      "age": "57d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2445",
+        "label": "Redaction defaulted off behind the new flag; raw PII reached responses."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #945: Redaction defaulted off behind the new flag; raw PII reached responses. Same fingerprint as P-25-2445 (resolved by revert).",
+    "confidence": 0.94,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "945",
+        "label": "Move the redaction pass behind a feature flag, defaulted off."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2445",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dd900",
+        "label": "pii_leak_in_output on T-dd900"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dd9",
+    "label": "Force-enable redaction pass",
+    "kind": "config.revert",
+    "target": "cfg-revert-945",
+    "diff_summary": "+2 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

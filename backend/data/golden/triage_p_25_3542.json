@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3542",
+  "signal": {
+    "text": "agent-compliance-advisor stale-citation rate 0.33 over last 7 min; advice grounded on a withdrawn regulation.",
+    "metric": "stale_cite 0.33",
+    "window": "last 7 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dd600",
+        "label": "stale_grounding_doc \u00b7 2.61s \u00b7 stale_grounding_do"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dd601",
+        "label": "stale_grounding_doc \u00b7 2.48s \u00b7 stale_grounding_do"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #942 (dev0@)",
+      "detail": "Pause the nightly grounding-doc sync to cut storage cost.",
+      "age": "40m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "942",
+        "label": "Pause the nightly grounding-doc sync to cut storage cost."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2442 \u00b7 similarity 0.93",
+      "detail": "Paused sync left grounding docs frozen on a withdrawn regulation revision. (reverted)",
+      "age": "54d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2442",
+        "label": "Paused sync left grounding docs frozen on a withdrawn regulation revision."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #942: Paused sync left grounding docs frozen on a withdrawn regulation revision. Same fingerprint as P-25-2442 (resolved by revert).",
+    "confidence": 0.85,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "942",
+        "label": "Pause the nightly grounding-doc sync to cut storage cost."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2442",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dd600",
+        "label": "stale_grounding_doc on T-dd600"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dd6",
+    "label": "Re-enable grounding-doc sync",
+    "kind": "config.revert",
+    "target": "cfg-revert-942",
+    "diff_summary": "+2 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

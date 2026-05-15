@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3506",
+  "signal": {
+    "text": "agent-rag-answers embedding cache_hit collapsed to 0.04 from 0.93 over last 7 min; latency +3.1x.",
+    "metric": "cache_hit 0.04",
+    "window": "last 7 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-db200",
+        "label": "embedding_cache_miss \u00b7 2.61s \u00b7 embedding_cache_mi"
+      },
+      {
+        "kind": "trace",
+        "id": "T-db201",
+        "label": "embedding_cache_miss \u00b7 2.48s \u00b7 embedding_cache_mi"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #906 (dev6@)",
+      "detail": "Change cache key derivation to include locale.",
+      "age": "44m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "906",
+        "label": "Change cache key derivation to include locale."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2406 \u00b7 similarity 0.93",
+      "detail": "New cache-key derivation invalidated every embedding cache entry. (reverted)",
+      "age": "18d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2406",
+        "label": "New cache-key derivation invalidated every embedding cache entry."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #906: New cache-key derivation invalidated every embedding cache entry. Same fingerprint as P-25-2406 (resolved by revert).",
+    "confidence": 0.9,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "906",
+        "label": "Change cache key derivation to include locale."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2406",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-db200",
+        "label": "embedding_cache_miss on T-db200"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000db2",
+    "label": "Approve revert of PR #906",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-906",
+    "diff_summary": "+3 / -15",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

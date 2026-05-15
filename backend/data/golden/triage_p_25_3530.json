@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3530",
+  "signal": {
+    "text": "agent-contract-review clause-recall 0.71 from 0.93 over last 7 min; the auto-upgraded model misses indemnity clauses.",
+    "metric": "clause_recall 0.71",
+    "window": "last 7 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dca00",
+        "label": "model_version_regression \u00b7 2.61s \u00b7 model_version_regr"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dca01",
+        "label": "model_version_regression \u00b7 2.48s \u00b7 model_version_regr"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #930 (dev2@)",
+      "detail": "Pin model alias to 'latest' instead of the validated revision.",
+      "age": "28m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "930",
+        "label": "Pin model alias to 'latest' instead of the validated revision."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2430 \u00b7 similarity 0.90",
+      "detail": "'latest' alias floated to an un-validated model revision with weaker recall. (reverted)",
+      "age": "42d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2430",
+        "label": "'latest' alias floated to an un-validated model revision with weaker recall."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #930: 'latest' alias floated to an un-validated model revision with weaker recall. Same fingerprint as P-25-2430 (resolved by revert).",
+    "confidence": 0.88,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "930",
+        "label": "Pin model alias to 'latest' instead of the validated revision."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2430",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dca00",
+        "label": "model_version_regression on T-dca00"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dca",
+    "label": "Pin model to validated revision",
+    "kind": "config.revert",
+    "target": "cfg-revert-930",
+    "diff_summary": "+2 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

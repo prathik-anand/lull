@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3528",
+  "signal": {
+    "text": "agent-policy-qa retrieved-citation match 0.49 from 0.92 over last 5 min; answers cite stale policy revisions.",
+    "metric": "citation_match 0.49",
+    "window": "last 5 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dc800",
+        "label": "retrieval_drift \u00b7 2.61s \u00b7 retrieval_drift"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dc801",
+        "label": "retrieval_drift \u00b7 2.48s \u00b7 retrieval_drift"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #928 (dev0@)",
+      "detail": "Point the retriever at the new policy index alias.",
+      "age": "26m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "928",
+        "label": "Point the retriever at the new policy index alias."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2428 \u00b7 similarity 0.88",
+      "detail": "The new index alias resolved to an un-reindexed snapshot; retrieval drifted stale. (reverted)",
+      "age": "40d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2428",
+        "label": "The new index alias resolved to an un-reindexed snapshot; retrieval drifted stale."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #928: The new index alias resolved to an un-reindexed snapshot; retrieval drifted stale. Same fingerprint as P-25-2428 (resolved by revert).",
+    "confidence": 0.85,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "928",
+        "label": "Point the retriever at the new policy index alias."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2428",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dc800",
+        "label": "retrieval_drift on T-dc800"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dc8",
+    "label": "Repoint retriever to verified index",
+    "kind": "config.revert",
+    "target": "cfg-revert-928",
+    "diff_summary": "+2 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

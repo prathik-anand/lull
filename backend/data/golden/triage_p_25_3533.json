@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3533",
+  "signal": {
+    "text": "agent-search-rerank upstream 429 rate 0.44 over last 4 min; reranker retries amplify load into a cascade.",
+    "metric": "429_rate 0.44",
+    "window": "last 4 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dcd00",
+        "label": "rate_limit_cascade \u00b7 2.61s \u00b7 rate_limit_cascade"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dcd01",
+        "label": "rate_limit_cascade \u00b7 2.48s \u00b7 rate_limit_cascade"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #933 (dev5@)",
+      "detail": "Raise per-request rerank fan-out from 8 to 40 candidates.",
+      "age": "31m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "933",
+        "label": "Raise per-request rerank fan-out from 8 to 40 candidates."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2433 \u00b7 similarity 0.93",
+      "detail": "Higher fan-out blew the rerank rate limit; blind retries cascaded the failure. (reverted)",
+      "age": "45d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2433",
+        "label": "Higher fan-out blew the rerank rate limit; blind retries cascaded the failure."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #933: Higher fan-out blew the rerank rate limit; blind retries cascaded the failure. Same fingerprint as P-25-2433 (resolved by revert).",
+    "confidence": 0.84,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "933",
+        "label": "Raise per-request rerank fan-out from 8 to 40 candidates."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2433",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dcd00",
+        "label": "rate_limit_cascade on T-dcd00"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dcd",
+    "label": "Restore fan-out of 8",
+    "kind": "config.revert",
+    "target": "cfg-revert-933",
+    "diff_summary": "+2 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

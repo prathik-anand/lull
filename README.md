@@ -47,6 +47,16 @@ A scripted replay of P-25-3401 — a p95 latency spike on `agent-checkout-sdr`, 
 
 The scripted incident replay closes in well under two minutes. The whole point: **the human pressed exactly one button.**
 
+## The incident corpus — why this is hard to copy
+
+A competitor can clone the orchestrator in a day. They cannot clone the data.
+
+Lull ships a curated, ground-truth-labelled corpus of **55 AI-agent production failures across 22 distinct failure fingerprints** — token explosion, tool-call loops, prompt-injection exfiltration, hallucinated tool args, retrieval drift, model-version regression, retry-storm cost spikes, PII leakage, and more. Each incident carries a labelled root cause, a Dynatrace-shaped signal, and a ground-truth triage brief.
+
+Every curated brief is **eval-baselined by the same scorer the live EvalPane uses** (`src/obs/phoenix.py`) — not a parallel fiction — and held to a published floor: ≥3 cited evidence items, faithfulness ≥ 0.90, groundedness ≥ 0.80. Current curated mean: **faithfulness 0.94 / groundedness 0.93**. The corpus is regenerated deterministically (`python -m scripts.build_corpus`) and regression-locked by `tests/test_corpus.py`, which also pins the demo incident's eval to exactly 0.94 / 0.91 so the product, narration, and README can never silently disagree.
+
+Query it live: `curl localhost:8000/api/corpus/stats`. This labelled failure-pattern library — not the framework code — is the moat: it is domain knowledge plus a transparent rubric, accumulated, not generated.
+
 ## Architecture
 
 ```

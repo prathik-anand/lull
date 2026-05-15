@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3537",
+  "signal": {
+    "text": "agent-faq-deflect wrong-answer rate 0.19 over last 4 min; near-duplicate queries return a poisoned cached answer.",
+    "metric": "wrong_answer 0.19",
+    "window": "last 4 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dd100",
+        "label": "semantic_cache_poisoning \u00b7 2.61s \u00b7 semantic_cache_poi"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dd101",
+        "label": "semantic_cache_poisoning \u00b7 2.48s \u00b7 semantic_cache_poi"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #937 (dev2@)",
+      "detail": "Loosen semantic-cache similarity threshold 0.97 -> 0.86.",
+      "age": "35m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "937",
+        "label": "Loosen semantic-cache similarity threshold 0.97 -> 0.86."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2437 \u00b7 similarity 0.88",
+      "detail": "Loose similarity threshold served one bad answer to many distinct queries. (reverted)",
+      "age": "49d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2437",
+        "label": "Loose similarity threshold served one bad answer to many distinct queries."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #937: Loose similarity threshold served one bad answer to many distinct queries. Same fingerprint as P-25-2437 (resolved by revert).",
+    "confidence": 0.86,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "937",
+        "label": "Loosen semantic-cache similarity threshold 0.97 -> 0.86."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2437",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dd100",
+        "label": "semantic_cache_poisoning on T-dd100"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dd1",
+    "label": "Restore 0.97 cache threshold",
+    "kind": "config.revert",
+    "target": "cfg-revert-937",
+    "diff_summary": "+2 / -2",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

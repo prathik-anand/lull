@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3549",
+  "entity": "agent-kb-assist",
+  "severity": "P2",
+  "signal_summary": "agent-kb-assist recall@5 0.51 from 0.90 over last 4 min; new KB articles never surface in retrieval.",
+  "metric_label": "recall@5 0.51",
+  "window_label": "last 4 min",
+  "fingerprint": "fp:agent.vector_index_staleness",
+  "full_text": "Dynatrace problem P-25-3549, severity P2, affecting agent-kb-assist in region eu-w4. agent-kb-assist recall@5 0.51 from 0.90 over last 4 min; new KB articles never surface in retrieval. One deploy in window: PR #949. No upstream dependency degradation. No network anomaly. Prior incident P-25-2449 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-ddd00",
+      "label": "vector_index_staleness \u00b7 2.61s \u00b7 vector_index_stale",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-ddd01",
+      "label": "vector_index_staleness \u00b7 2.48s \u00b7 vector_index_stale",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-ddd02",
+      "label": "vector_index_staleness \u00b7 2.39s \u00b7 vector_index_stale",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-ddd03",
+      "label": "vector_index_staleness \u00b7 2.27s \u00b7 vector_index_stale",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-ddd04",
+      "label": "vector_index_staleness \u00b7 2.18s \u00b7 vector_index_stale",
+      "duration_ms": 2181
+    }
+  ]
+}

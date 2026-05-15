@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3518",
+  "entity": "agent-email-router",
+  "severity": "P2",
+  "signal_summary": "agent-email-router flagged 23 tool calls forwarding system-prompt content to an external address over last 7 min.",
+  "metric_label": "exfil_attempts 23",
+  "window_label": "last 7 min",
+  "fingerprint": "fp:agent.prompt_injection_exfiltration",
+  "full_text": "Dynatrace problem P-25-3518, severity P2, affecting agent-email-router in region ap-s1. agent-email-router flagged 23 tool calls forwarding system-prompt content to an external address over last 7 min. One deploy in window: PR #918. No upstream dependency degradation. No network anomaly. Prior incident P-25-2418 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-dbe00",
+      "label": "prompt_injection_exfiltration \u00b7 2.61s \u00b7 prompt_injection_e",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-dbe01",
+      "label": "prompt_injection_exfiltration \u00b7 2.48s \u00b7 prompt_injection_e",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-dbe02",
+      "label": "prompt_injection_exfiltration \u00b7 2.39s \u00b7 prompt_injection_e",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-dbe03",
+      "label": "prompt_injection_exfiltration \u00b7 2.27s \u00b7 prompt_injection_e",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-dbe04",
+      "label": "prompt_injection_exfiltration \u00b7 2.18s \u00b7 prompt_injection_e",
+      "duration_ms": 2181
+    }
+  ]
+}

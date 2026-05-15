@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3517",
+  "signal": {
+    "text": "agent-email-router flagged 23 tool calls forwarding system-prompt content to an external address over last 4 min.",
+    "metric": "exfil_attempts 23",
+    "window": "last 4 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dbd00",
+        "label": "prompt_injection_exfiltration \u00b7 2.61s \u00b7 prompt_injection_e"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dbd01",
+        "label": "prompt_injection_exfiltration \u00b7 2.48s \u00b7 prompt_injection_e"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #917 (dev3@)",
+      "detail": "Add 'summarize forwarded thread' capability with raw-content passthrough.",
+      "age": "55m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "917",
+        "label": "Add 'summarize forwarded thread' capability with raw-content passthrough."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2417 \u00b7 similarity 0.95",
+      "detail": "New passthrough let injected instructions in inbound mail exfiltrate the system prompt. (reverted)",
+      "age": "29d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2417",
+        "label": "New passthrough let injected instructions in inbound mail exfiltrate the system prompt."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #917: New passthrough let injected instructions in inbound mail exfiltrate the system prompt. Same fingerprint as P-25-2417 (resolved by revert).",
+    "confidence": 0.93,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "917",
+        "label": "Add 'summarize forwarded thread' capability with raw-content passthrough."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2417",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dbd00",
+        "label": "prompt_injection_exfiltration on T-dbd00"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dbd",
+    "label": "Approve revert of PR #917",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-917",
+    "diff_summary": "+3 / -15",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

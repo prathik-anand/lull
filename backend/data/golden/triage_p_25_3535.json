@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3535",
+  "signal": {
+    "text": "agent-pricing-quote function-call reject rate 0.52 over last 6 min; the tool rejects the model's argument shape.",
+    "metric": "call_reject 0.52",
+    "window": "last 6 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dcf00",
+        "label": "function_schema_drift \u00b7 2.61s \u00b7 function_schema_dr"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dcf01",
+        "label": "function_schema_drift \u00b7 2.48s \u00b7 function_schema_dr"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #935 (dev0@)",
+      "detail": "Rename quote tool params to camelCase server-side.",
+      "age": "33m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "935",
+        "label": "Rename quote tool params to camelCase server-side."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2435 \u00b7 similarity 0.95",
+      "detail": "Server param rename diverged from the tool schema the model is prompted with. (reverted)",
+      "age": "47d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2435",
+        "label": "Server param rename diverged from the tool schema the model is prompted with."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #935: Server param rename diverged from the tool schema the model is prompted with. Same fingerprint as P-25-2435 (resolved by revert).",
+    "confidence": 0.9,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "935",
+        "label": "Rename quote tool params to camelCase server-side."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2435",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dcf00",
+        "label": "function_schema_drift on T-dcf00"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dcf",
+    "label": "Approve revert of PR #935",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-935",
+    "diff_summary": "+3 / -15",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

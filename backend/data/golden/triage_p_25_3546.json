@@ -1,0 +1,74 @@
+{
+  "incident_id": "P-25-3546",
+  "signal": {
+    "text": "agent-invoice-extract hourly model spend $1.9k from $180 over last 7 min; failed calls retried without backoff.",
+    "metric": "spend/hr $1.9k",
+    "window": "last 7 min",
+    "citations": [
+      {
+        "kind": "trace",
+        "id": "T-dda00",
+        "label": "retry_storm_cost_spike \u00b7 2.61s \u00b7 retry_storm_cost_s"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dda01",
+        "label": "retry_storm_cost_spike \u00b7 2.48s \u00b7 retry_storm_cost_s"
+      }
+    ]
+  },
+  "context": [
+    {
+      "kind": "deploy",
+      "title": "PR #946 (dev4@)",
+      "detail": "Replace exponential backoff with a fixed 200ms retry.",
+      "age": "44m ago",
+      "citation": {
+        "kind": "deploy",
+        "id": "946",
+        "label": "Replace exponential backoff with a fixed 200ms retry."
+      }
+    },
+    {
+      "kind": "memory",
+      "title": "Prior P-25-2446 \u00b7 similarity 0.88",
+      "detail": "Fixed 200ms retry removed backoff, turning transient errors into a cost storm. (reverted)",
+      "age": "58d ago",
+      "citation": {
+        "kind": "memory",
+        "id": "P-25-2446",
+        "label": "Fixed 200ms retry removed backoff, turning transient errors into a cost storm."
+      }
+    }
+  ],
+  "hypothesis": {
+    "text": "PR #946: Fixed 200ms retry removed backoff, turning transient errors into a cost storm. Same fingerprint as P-25-2446 (resolved by revert).",
+    "confidence": 0.89,
+    "citations": [
+      {
+        "kind": "deploy",
+        "id": "946",
+        "label": "Replace exponential backoff with a fixed 200ms retry."
+      },
+      {
+        "kind": "memory",
+        "id": "P-25-2446",
+        "label": "Prior incident: same fingerprint"
+      },
+      {
+        "kind": "trace",
+        "id": "T-dda00",
+        "label": "retry_storm_cost_spike on T-dda00"
+      }
+    ]
+  },
+  "action": {
+    "action_id": "act-00000dda",
+    "label": "Approve revert of PR #946",
+    "kind": "gitlab.revert_mr",
+    "target": "revert-946",
+    "diff_summary": "+3 / -15",
+    "sast_clean": true,
+    "secrets_clean": true
+  }
+}

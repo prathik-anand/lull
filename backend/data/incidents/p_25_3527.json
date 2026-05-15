@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3527",
+  "entity": "agent-policy-qa",
+  "severity": "P2",
+  "signal_summary": "agent-policy-qa retrieved-citation match 0.49 from 0.92 over last 6 min; answers cite stale policy revisions.",
+  "metric_label": "citation_match 0.49",
+  "window_label": "last 6 min",
+  "fingerprint": "fp:agent.retrieval_drift",
+  "full_text": "Dynatrace problem P-25-3527, severity P2, affecting agent-policy-qa in region us-e2. agent-policy-qa retrieved-citation match 0.49 from 0.92 over last 6 min; answers cite stale policy revisions. One deploy in window: PR #927. No upstream dependency degradation. No network anomaly. Prior incident P-25-2427 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-dc700",
+      "label": "retrieval_drift \u00b7 2.61s \u00b7 retrieval_drift",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-dc701",
+      "label": "retrieval_drift \u00b7 2.48s \u00b7 retrieval_drift",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-dc702",
+      "label": "retrieval_drift \u00b7 2.39s \u00b7 retrieval_drift",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-dc703",
+      "label": "retrieval_drift \u00b7 2.27s \u00b7 retrieval_drift",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-dc704",
+      "label": "retrieval_drift \u00b7 2.18s \u00b7 retrieval_drift",
+      "duration_ms": 2181
+    }
+  ]
+}

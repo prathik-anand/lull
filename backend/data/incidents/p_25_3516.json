@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3516",
+  "entity": "agent-fraud-triage",
+  "severity": "P2",
+  "signal_summary": "agent-fraud-triage tool-call 403 rate 0.61 over last 5 min; the screening tool returns permission denied.",
+  "metric_label": "tool_403 0.61",
+  "window_label": "last 5 min",
+  "fingerprint": "fp:agent.tool_permission_denial",
+  "full_text": "Dynatrace problem P-25-3516, severity P2, affecting agent-fraud-triage in region us-c1. agent-fraud-triage tool-call 403 rate 0.61 over last 5 min; the screening tool returns permission denied. One deploy in window: PR #916. No upstream dependency degradation. No network anomaly. Prior incident P-25-2416 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-dbc00",
+      "label": "tool_permission_denial \u00b7 2.61s \u00b7 tool_permission_de",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-dbc01",
+      "label": "tool_permission_denial \u00b7 2.48s \u00b7 tool_permission_de",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-dbc02",
+      "label": "tool_permission_denial \u00b7 2.39s \u00b7 tool_permission_de",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-dbc03",
+      "label": "tool_permission_denial \u00b7 2.27s \u00b7 tool_permission_de",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-dbc04",
+      "label": "tool_permission_denial \u00b7 2.18s \u00b7 tool_permission_de",
+      "duration_ms": 2181
+    }
+  ]
+}

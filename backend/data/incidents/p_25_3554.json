@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3554",
+  "entity": "agent-data-mapper",
+  "severity": "P2",
+  "signal_summary": "agent-data-mapper structured-output parse-retry rate 0.46 over last 7 min; model emits prose around the JSON.",
+  "metric_label": "parse_retry 0.46",
+  "window_label": "last 7 min",
+  "fingerprint": "fp:agent.json_mode_parse_loop",
+  "full_text": "Dynatrace problem P-25-3554, severity P2, affecting agent-data-mapper in region ap-s1. agent-data-mapper structured-output parse-retry rate 0.46 over last 7 min; model emits prose around the JSON. One deploy in window: PR #954. No upstream dependency degradation. No network anomaly. Prior incident P-25-2454 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-de200",
+      "label": "json_mode_parse_loop \u00b7 2.61s \u00b7 json_mode_parse_lo",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-de201",
+      "label": "json_mode_parse_loop \u00b7 2.48s \u00b7 json_mode_parse_lo",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-de202",
+      "label": "json_mode_parse_loop \u00b7 2.39s \u00b7 json_mode_parse_lo",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-de203",
+      "label": "json_mode_parse_loop \u00b7 2.27s \u00b7 json_mode_parse_lo",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-de204",
+      "label": "json_mode_parse_loop \u00b7 2.18s \u00b7 json_mode_parse_lo",
+      "duration_ms": 2181
+    }
+  ]
+}

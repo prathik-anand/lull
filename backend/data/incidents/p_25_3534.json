@@ -1,0 +1,37 @@
+{
+  "problem_id": "P-25-3534",
+  "entity": "agent-pricing-quote",
+  "severity": "P1",
+  "signal_summary": "agent-pricing-quote function-call reject rate 0.52 over last 7 min; the tool rejects the model's argument shape.",
+  "metric_label": "call_reject 0.52",
+  "window_label": "last 7 min",
+  "fingerprint": "fp:agent.function_schema_drift",
+  "full_text": "Dynatrace problem P-25-3534, severity P1, affecting agent-pricing-quote in region ap-s1. agent-pricing-quote function-call reject rate 0.52 over last 7 min; the tool rejects the model's argument shape. One deploy in window: PR #934. No upstream dependency degradation. No network anomaly. Prior incident P-25-2434 carries the same fingerprint.",
+  "traces": [
+    {
+      "id": "T-dce00",
+      "label": "function_schema_drift \u00b7 2.61s \u00b7 function_schema_dr",
+      "duration_ms": 2611
+    },
+    {
+      "id": "T-dce01",
+      "label": "function_schema_drift \u00b7 2.48s \u00b7 function_schema_dr",
+      "duration_ms": 2483
+    },
+    {
+      "id": "T-dce02",
+      "label": "function_schema_drift \u00b7 2.39s \u00b7 function_schema_dr",
+      "duration_ms": 2391
+    },
+    {
+      "id": "T-dce03",
+      "label": "function_schema_drift \u00b7 2.27s \u00b7 function_schema_dr",
+      "duration_ms": 2274
+    },
+    {
+      "id": "T-dce04",
+      "label": "function_schema_drift \u00b7 2.18s \u00b7 function_schema_dr",
+      "duration_ms": 2181
+    }
+  ]
+}
