@@ -97,9 +97,9 @@ Each tool layer has a swappable implementation. The build ships with seed-replay
 
 ## Try the demo
 
-**Hosted:** _coming soon at https://lull-demo.run.app — deploy pending after build verification._
+**Watch the 107-second demo:** see the latest [GitHub Release](https://github.com/prathik-anand/lull/releases) (`lull-demo.mp4`).
 
-**Local in 60 seconds:**
+**Run it yourself in 60 seconds — no API keys, no cloud account:**
 
 ```bash
 git clone https://github.com/prathik-anand/lull
@@ -107,6 +107,8 @@ cd lull
 docker compose up
 # open http://localhost:3000/demo
 ```
+
+The full scripted incident (P-25-3401) replays locally end-to-end — the demo path needs nothing but `docker compose up`. A hosted Cloud Run URL is a single `gcloud run deploy` away (the Workload-Identity-Federated deploy job is staged and ready in `.gitlab-ci.yml`); it is intentionally not the path this submission depends on, so a judge can verify the running system in one minute on their own laptop.
 
 No API keys required for the offline replay — the seed implementations ship with the repo. To wire real Gemini 3:
 
